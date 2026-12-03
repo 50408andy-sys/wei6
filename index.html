@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>琦君島｜龍騰高一上〈髻〉十三段全文精讀群島</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper-bg: #F6F1E6;
+      --paper-card: #FCF9F2;
+      --ink-jade: #3F635A;
+      --ink-indigo: #263B4A;
+      --cinnabar: #B64536;
+      --ochre-gold: #C29653;
+      --ink-text: #253036;
+      --ink-muted: #586569;
+      --sky-top: #D9E5DF;
+      --sky-mid: #ECEFE7;
+      --water-top: #B2C9C1;
+      --water-bottom: #73948D;
+      --mist-color: rgba(255, 253, 247, 0.56);
+    }
+
+    body.theme-noon {
+      --sky-top: #F2E6CF;
+      --sky-mid: #F8F2E4;
+      --water-top: #C7D3C6;
+      --water-bottom: #88A299;
+      --mist-color: rgba(255, 249, 236, 0.45);
+    }
+
+    body.theme-night {
+      --sky-top: #15232F;
+      --sky-mid: #223849;
+      --water-top: #1D3140;
+      --water-bottom: #0F1B24;
+      --mist-color: rgba(186, 212, 228, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif;
+      background-color: var(--paper-bg);
+      color: var(--ink-text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.5s ease, color 0.3s ease;
+    }
+
+    /* 字體放大模式（教室投影與閱讀友善） */
+    body.font-large { font-size: 18px; }
+    body.font-large .reading-text { font-size: 1.35rem !important; line-height: 2.35 !important; }
+    body.font-large .card-body-text { font-size: 1.1rem !important; line-height: 1.9 !important; }
+
+    .font-serif-title { font-family: 'Noto Serif TC', serif; }
+
+    .paper-texture {
+      background-color: var(--paper-card);
+      background-image:
+        radial-gradient(rgba(194, 150, 83, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(63, 99, 90, 0.06) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    /* 嚴格的 z-index 與零遮擋規劃 */
+    .bg-decor-layer { z-index: 1; pointer-events: none; }
+    .svg-thread-layer { z-index: 5; pointer-events: none; }
+    .island-interactive { z-index: 10; pointer-events: auto; cursor: pointer; }
+    .reading-stage { position: relative; z-index: 50; }
+    .top-navbar { position: sticky; top: 0; z-index: 1000; }
+    .floating-capsule { position: fixed; right: 1rem; bottom: 1rem; z-index: 1100; }
+
+    .archipelago-stage {
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 34%, var(--water-top) 56%, var(--water-bottom) 100%);
+      transition: background 0.7s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.theme-night .night-light-text { color: #F4ECDA; }
+    body.theme-night .night-sub-text { color: #C4D2DA; }
+    body.theme-night .night-glass {
+      background-color: rgba(23, 37, 48, 0.9);
+      border-color: rgba(194, 150, 83, 0.35);
+      color: #F4ECDA;
+    }
+    body.theme-night .night-chip {
+      background-color: rgba(34, 52, 66, 0.94);
+      border-color: rgba(194, 150, 83, 0.35);
+      color: #EFE5D1;
+    }
+
+    @keyframes floatSlowA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes floatSlowB { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+    @keyframes ripplePulse {
+      0% { opacity: 0.55; transform: scale(0.95); }
+      70% { opacity: 0.12; transform: scale(1.13); }
+      100% { opacity: 0; transform: scale(1.18); }
+    }
+    @keyframes mistDrift {
+      0% { transform: translateX(-32px); opacity: 0.45; }
+      50% { transform: translateX(32px); opacity: 0.72; }
+      100% { transform: translateX(-32px); opacity: 0.45; }
+    }
+    @keyframes dashFlow { to { stroke-dashoffset: -48; } }
+    @keyframes soundBar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+    @keyframes jumpFlash {
+      0% { box-shadow: 0 0 0 0 rgba(182, 69, 54, 0.65); border-color: #B64536; }
+      50% { box-shadow: 0 0 0 10px rgba(182, 69, 54, 0.18); border-color: #B64536; }
+      100% { box-shadow: 0 0 0 0 rgba(182, 69, 54, 0); }
+    }
+
+    .island-group { cursor: pointer; pointer-events: auto; transition: filter 0.3s ease; }
+    .island-float-a { animation: floatSlowA 5.8s ease-in-out infinite; }
+    .island-float-b { animation: floatSlowB 6.6s ease-in-out infinite; }
+    .island-group:hover { filter: drop-shadow(0 12px 18px rgba(38, 59, 74, 0.32)); }
+    .island-group:hover .island-hover-lift { transform: translateY(-8px) scale(1.03); }
+    .island-hover-lift {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .water-ripple { transform-box: fill-box; transform-origin: center; animation: ripplePulse 4.6s ease-out infinite; pointer-events: none; }
+    .mist-layer { animation: mistDrift 18s ease-in-out infinite; pointer-events: none; }
+    .thread-line { stroke-dasharray: 10 8; animation: dashFlow 2.2s linear infinite; fill: none; stroke-linecap: round; pointer-events: none; }
+
+    .jump-highlight { animation: jumpFlash 1.4s ease-out 2; }
+
+    .wave-bar {
+      width: 3px; height: 14px; border-radius: 99px;
+      background-color: currentColor; transform-origin: bottom;
+      animation: soundBar 1.1s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; height: 18px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.45s; height: 12px; }
+    .paused-wave .wave-bar { animation-play-state: paused; transform: scaleY(0.35); }
+
+    .seal-stamp {
+      border: 2px solid #B64536;
+      color: #B64536;
+      background: rgba(182, 69, 54, 0.08);
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      transform: rotate(-6deg);
+      box-shadow: inset 0 0 0 1px rgba(182, 69, 54, 0.32);
+    }
+
+    /* 課文內互動重點句樣式 */
+    .key-sentence {
+      cursor: pointer;
+      text-decoration: underline wavy #B64536;
+      text-underline-offset: 6px;
+      background: rgba(194, 150, 83, 0.16);
+      padding: 2px 5px;
+      border-radius: 6px;
+      transition: all 0.22s ease;
+    }
+    .key-sentence:hover { background: rgba(182, 69, 54, 0.18); }
+    .key-sentence.active-key {
+      background: rgba(182, 69, 54, 0.22);
+      color: #7A2318;
+      box-shadow: 0 2px 8px rgba(182, 69, 54, 0.2);
+    }
+    .key-badge {
+      display: inline-block;
+      font-size: 0.72em;
+      font-weight: 900;
+      color: #FCF9F2;
+      background: #B64536;
+      border-radius: 99px;
+      padding: 0 6px;
+      margin-right: 4px;
+      vertical-align: 1px;
+      line-height: 1.5;
+    }
+
+    /* 難字注音控制 */
+    ruby rt {
+      font-size: 0.68em;
+      color: #3F635A;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    body.hide-ruby ruby rt { display: none; }
+
+    /* 翻翻卡 */
+    .flip-card { perspective: 1000px; height: 225px; cursor: pointer; }
+    .flip-card-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    .mark-gold { background: linear-gradient(transparent 58%, rgba(194, 150, 83, 0.38) 58%); padding: 0 3px; border-radius: 3px; font-weight: 700; }
+    .mark-jade { background: linear-gradient(transparent 58%, rgba(63, 99, 90, 0.24) 58%); color: #26483F; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+
+    input[type="range"].ink-slider {
+      -webkit-appearance: none; appearance: none;
+      height: 5px; border-radius: 99px; background: rgba(63, 99, 90, 0.28); outline: none;
+    }
+    input[type="range"].ink-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #B64536; cursor: pointer; border: 2px solid #FCF9F2;
+    }
+
+    /* 隱藏時徹底不遮擋 */
+    .is-hidden { display: none !important; pointer-events: none !important; }
+  </style>
+</head>
+<body class="theme-morning flex flex-col min-h-screen">
+
+  <!-- ==================== 頂部固定導覽列（z-index: 1000） ==================== -->
+  <header class="top-navbar border-b border-[#3F635A]/25 bg-[#FCF9F2]/96 backdrop-blur-md shadow-sm night-glass">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 1. 網站標誌（點擊隨時回到群島全景） -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left cursor-pointer hover:opacity-85 transition">
+        <span class="w-10 h-10 rounded-xl bg-[#B64536] text-[#FCF9F2] font-serif-title font-black text-xl flex items-center justify-center shadow-sm border border-[#F6F1E6]/60 shrink-0">
+          髻
+        </span>
+        <span>
+          <span class="block font-serif-title font-black text-base sm:text-lg tracking-wide leading-tight text-[#263B4A] night-light-text">
+            琦君島・〈髻〉精讀群島
+          </span>
+          <span class="block text-[11px] sm:text-xs text-[#586569] night-sub-text">龍騰高一上國文・十三段全文互動教材</span>
+        </span>
+      </button>
+
+      <!-- 2~5. 導覽與功能控制群組 -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- 視角切換 -->
+        <div class="inline-flex rounded-xl p-1 bg-[#3F635A]/12 border border-[#3F635A]/20">
+          <button id="viewBtnMap" type="button" class="cursor-pointer px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-[#3F635A] text-[#FCF9F2] shadow-sm">
+            群島全景
+          </button>
+          <button id="viewBtnCatalog" type="button" class="cursor-pointer px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-[#263B4A] night-light-text hover:bg-[#3F635A]/10">
+            十三段目錄
+          </button>
+        </div>
+
+        <!-- 快速跳轉下拉選單＋前往按鈕（雙重保險） -->
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F2ECE0] border border-[#C29653]/50 night-chip">
+          <select id="quickJumpSelect" aria-label="快速跳轉島嶼或課文段落"
+            class="cursor-pointer bg-transparent text-xs sm:text-sm font-bold text-[#263B4A] night-light-text px-2 py-1 outline-none max-w-[165px] sm:max-w-[215px]">
+            <option value="">快速跳轉…</option>
+            <optgroup label="八大主題島嶼">
+              <option value="island:qihang">第一島｜啟航島（題解破題）</option>
+              <option value="island:zuozhe">第二島｜作者島（認識琦君）</option>
+              <option value="island:zihai">第三島｜字海島（二十組字詞）</option>
+              <option value="island:chuchun">第四島｜初春島（第一～三段）</option>
+              <option value="island:xialan">第五島｜夏瀾島（第四～六段）</option>
+              <option value="island:qiushuang">第六島｜秋霜島（第七～十段）</option>
+              <option value="island:dongwu">第七島｜冬悟島（第十一～十三段）</option>
+              <option value="island:chengming">第八島｜澄明島（賞析解構評量）</option>
+            </optgroup>
+            <optgroup label="課文十三段直達（第一段～第十三段）">
+              <option value="para:1">第1段｜雙妹牌髮油與童年安全感</option>
+              <option value="para:2">第2段｜七夕洗頭與五叔婆反襯</option>
+              <option value="para:3">第3段｜大蝙蝠橫愛司髻登場</option>
+              <option value="para:4">第4段｜杭州三十歲鮑魚頭</option>
+              <option value="para:5">第5段｜羽毛扇與三花牌髮油</option>
+              <option value="para:6">第6段｜劉嫂陳嫂與長廊背對背</option>
+              <option value="para:7">第7段｜矮凳與黃楊木梳理不清愁</option>
+              <option value="para:8">第8段｜寒暑假手心髮絲愈來愈少</option>
+              <option value="para:9">第9段｜上海月夜剪短髮與毛衣</option>
+              <option value="para:10">第10段｜父逝後香蕉卷與化恨為憐</option>
+              <option value="para:11">第11段｜臺灣日式長廊與愛恨皆空</option>
+              <option value="para:12">第12段｜願替姨娘梳頭與愀然一笑</option>
+              <option value="para:13">第13段｜骨灰寄寺與生命無常大問</option>
+            </optgroup>
+          </select>
+          <button id="quickJumpBtn" type="button" class="cursor-pointer px-2.5 py-1 rounded-lg bg-[#B64536] hover:bg-[#993628] active:scale-95 text-[#FCF9F2] text-xs font-bold transition shrink-0">
+            前往
+          </button>
+        </div>
+
+        <!-- 字體大小切換 -->
+        <button id="fontSizeBtn" type="button" class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-[#EFE7D6] hover:bg-[#E4D8C1] active:scale-95 text-[#263B4A] border border-[#3F635A]/25 text-xs sm:text-sm font-bold transition night-chip">
+          字體：適中
+        </button>
+
+        <!-- 頂部古樂開關與試聽撥弦 -->
+        <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl bg-[#F2ECE0] border border-[#3F635A]/30 night-chip">
+          <button id="headerMusicToggle" type="button" class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#3F635A] hover:bg-[#2F4E46] active:scale-95 text-[#FCF9F2] text-xs sm:text-sm font-bold transition">
+            <span id="headerMusicWave" class="flex items-end gap-[2px] h-3.5 text-[#F5D38E] paused-wave" aria-hidden="true">
+              <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+            </span>
+            <span id="headerMusicLabel">開啟古樂</span>
+          </button>
+          <button id="headerMusicTest" type="button" class="cursor-pointer px-2 py-1 rounded-lg bg-[#C29653]/25 hover:bg-[#C29653]/40 active:scale-95 text-[#7C5A21] text-xs font-bold transition">
+            試聽撥弦
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 輕量提示浮條 ==================== -->
+  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-[1200] pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toastMsg" class="px-5 py-2.5 rounded-full bg-[#263B4A] text-[#FCF9F2] text-sm font-bold shadow-xl border border-[#C29653]/60 whitespace-nowrap">
+      歡迎來到琦君島
+    </div>
+  </div>
+
+  <!-- ==================== 主內容區 ==================== -->
+  <main class="flex-1 flex flex-col">
+
+    <!-- 視角一：群島全景地圖 -->
+    <section id="mapSection" class="flex-1 flex flex-col archipelago-stage pb-20">
+      <!-- 地圖上方工具列（脈絡連線＋光影氛圍＋進度摘要） -->
+      <div class="relative z-20 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-2 space-y-2.5">
+        <div class="rounded-2xl px-4 py-3 bg-[#FCF9F2]/92 backdrop-blur-md border border-[#3F635A]/20 shadow-sm night-glass flex flex-wrap items-center justify-between gap-3">
+          <!-- 脈絡連線切換 -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs sm:text-sm font-bold text-[#263B4A] night-light-text mr-1">脈絡連線：</span>
+            <button type="button" data-thread="none" class="thread-btn cursor-pointer px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition bg-[#263B4A] text-[#FCF9F2]">全部隱藏</button>
+            <button type="button" data-thread="hair" class="thread-btn cursor-pointer px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition bg-[#B64536]/12 text-[#953629] border border-[#B64536]/30 hover:bg-[#B64536]/20">髮式演變線</button>
+            <button type="button" data-thread="emotion" class="thread-btn cursor-pointer px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition bg-[#3F635A]/12 text-[#294E44] border border-[#3F635A]/30 hover:bg-[#3F635A]/20">心結與和解線</button>
+            <button type="button" data-thread="journey" class="thread-btn cursor-pointer px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition bg-[#C29653]/20 text-[#7C5A21] border border-[#C29653]/40 hover:bg-[#C29653]/30">時空遷徙線</button>
+          </div>
+
+          <!-- 光影氛圍切換 -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs sm:text-sm font-bold text-[#263B4A] night-light-text mr-1">光影：</span>
+            <button type="button" data-theme="morning" class="theme-btn cursor-pointer px-3 py-1 rounded-full text-xs font-bold transition bg-[#263B4A] text-[#FCF9F2]">晨霧</button>
+            <button type="button" data-theme="noon" class="theme-btn cursor-pointer px-3 py-1 rounded-full text-xs font-bold transition bg-[#EFE7D6] text-[#263B4A] hover:bg-[#E4D6BC]">午日</button>
+            <button type="button" data-theme="night" class="theme-btn cursor-pointer px-3 py-1 rounded-full text-xs font-bold transition bg-[#EFE7D6] text-[#263B4A] hover:bg-[#E4D6BC]">暮月</button>
+          </div>
+        </div>
+
+        <!-- 學習進度條與連線解說 -->
+        <div class="rounded-2xl px-4 py-2.5 bg-[#FCF9F2]/88 backdrop-blur-md border border-[#3F635A]/18 night-glass flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <div id="threadDesc" class="font-bold text-[#3F635A] night-light-text">
+            點選任一座六角浮島開始登島學習，或使用上方「快速跳轉」直達任一段課文。
+          </div>
+          <div class="flex flex-wrap items-center gap-3 font-bold text-[#263B4A] night-light-text">
+            <span>探索進度：<strong id="statIslands" class="text-[#B64536]">0／8 島</strong></span>
+            <span>字詞學會：<strong id="statVocab" class="text-[#3F635A] night-light-text">0／20 詞</strong></span>
+            <span>評量最高：<strong id="statQuiz" class="text-[#8A6122] night-light-text">尚未作答</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 六角浮空群島地圖主畫布＋右側名錄 -->
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-3 sm:px-6 py-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-9 rounded-3xl border border-[#3F635A]/20 bg-white/15 backdrop-blur-[2px] shadow-xl overflow-hidden relative">
+          <svg id="archipelagoSvg" viewBox="0 0 1120 660" class="w-full h-auto block select-none" role="img" aria-label="琦君島八座六角水墨互動學習群島地圖">
+            <defs>
+              <linearGradient id="hexTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCF8EE" /><stop offset="65%" stop-color="#EFE7D5" /><stop offset="100%" stop-color="#DFD7C2" />
+              </linearGradient>
+              <linearGradient id="hexTopDoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF7" /><stop offset="65%" stop-color="#F2EAD4" /><stop offset="100%" stop-color="#E5D5B2" />
+              </linearGradient>
+              <linearGradient id="hexWallLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#5B7E74" /><stop offset="100%" stop-color="#36534C" />
+              </linearGradient>
+              <linearGradient id="hexWallRight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#37524C" /><stop offset="100%" stop-color="#1E312E" />
+              </linearGradient>
+              <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3F635A" stop-opacity="0.3" /><stop offset="100%" stop-color="#3F635A" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <!-- 背景天際與遠山（pointer-events: none） -->
+            <g class="bg-decor-layer">
+              <g id="sunGroup" opacity="0.82">
+                <circle cx="965" cy="84" r="44" fill="#F5D9A6" opacity="0.28" />
+                <circle cx="965" cy="84" r="26" fill="#F2C88B" opacity="0.72" />
+              </g>
+              <g id="moonGroup" opacity="0">
+                <circle cx="955" cy="82" r="42" fill="#F4E3B2" opacity="0.12" />
+                <path d="M962 54 A28 28 0 1 0 982 102 A22 22 0 1 1 962 54 Z" fill="#F9ECC7" />
+              </g>
+              <path d="M0 245 Q130 140 280 205 T560 175 T840 210 T1120 155 L1120 290 L0 290 Z" fill="url(#mountainGrad)" />
+              <path d="M0 270 Q190 195 360 240 T720 215 T1120 245 L1120 315 L0 315 Z" fill="url(#mountainGrad)" opacity="0.65" />
+            </g>
+
+            <!-- 水下石橋虛線與動態脈絡連線層（pointer-events: none） -->
+            <g class="svg-thread-layer">
+              <g stroke="#FCF9F2" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="4 7" fill="none">
+                <line x1="185" y1="220" x2="395" y2="160" />
+                <line x1="185" y1="220" x2="275" y2="410" />
+                <line x1="395" y1="160" x2="485" y2="330" />
+                <line x1="275" y1="410" x2="485" y2="330" />
+                <line x1="485" y1="330" x2="695" y2="210" />
+                <line x1="485" y1="330" x2="675" y2="450" />
+                <line x1="695" y1="210" x2="675" y2="450" />
+                <line x1="695" y1="210" x2="915" y2="290" />
+                <line x1="675" y1="450" x2="905" y2="500" />
+                <line x1="915" y1="290" x2="905" y2="500" />
+              </g>
+              <g id="threadHair" opacity="0" class="transition-opacity duration-500">
+                <path d="M185 220 Q335 280 485 330 Q595 270 695 210 Q710 330 675 450 Q815 390 915 290 Q935 395 905 500"
+                      class="thread-line" stroke="#B64536" stroke-width="5" />
+              </g>
+              <g id="threadEmotion" opacity="0" class="transition-opacity duration-500">
+                <path d="M395 160 Q435 245 485 330 Q585 245 695 210 Q655 330 675 450 Q795 360 915 290 Q910 395 905 500"
+                      class="thread-line" stroke="#2D7865" stroke-width="5" />
+              </g>
+              <g id="threadJourney" opacity="0" class="transition-opacity duration-500">
+                <path d="M185 220 Q220 320 275 410 Q380 385 485 330 Q590 290 695 210 Q700 335 675 450 Q810 415 915 290"
+                      class="thread-line" stroke="#D19834" stroke-width="5" />
+              </g>
+            </g>
+
+            <!-- 八座六角浮空島互動層 -->
+            <g id="hexIslandsLayer"></g>
+
+            <!-- 飄浮薄霧裝飾（pointer-events: none） -->
+            <g class="mist-layer">
+              <ellipse cx="220" cy="535" rx="170" ry="24" fill="var(--mist-color)" />
+              <ellipse cx="560" cy="270" rx="140" ry="18" fill="var(--mist-color)" />
+              <ellipse cx="890" cy="180" rx="150" ry="20" fill="var(--mist-color)" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 右側八島快速入口名錄 -->
+        <aside class="lg:col-span-3 rounded-3xl p-4 bg-[#FCF9F2]/94 backdrop-blur-md border border-[#3F635A]/20 shadow-lg night-glass">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#3F635A]/15">
+            <h2 class="font-serif-title font-bold text-base text-[#263B4A] night-light-text flex items-center gap-2">
+              <span class="w-2 h-5 rounded-full bg-[#3F635A] inline-block"></span>
+              八島登島名錄
+            </h2>
+            <span id="sidebarBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#3F635A]/15 text-[#3F635A] night-light-text">0／8</span>
+          </div>
+          <div id="sidebarIslandList" class="space-y-2"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 視角二：十三段完整目錄 -->
+    <section id="catalogSection" class="is-hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 pb-24">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-black text-[#263B4A]">〈髻〉十三段全文精讀目錄</h2>
+          <p class="text-sm text-[#4B595E] mt-1">依「起（第1～3段）→ 承（第4～6段）→ 轉（第7～10段）→ 合（第11～13段）」編排，點擊任一張卡片立即直達該段原文與重點句解析。</p>
+        </div>
+        <button type="button" id="catalogBackMapBtn" class="cursor-pointer px-4 py-2 rounded-xl bg-[#3F635A] hover:bg-[#2F4E46] text-[#FCF9F2] text-sm font-bold shadow-sm transition">
+          ← 返回群島全景
+        </button>
+      </div>
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 視角三：島嶼內容閱讀舞台（取代透明遮罩彈窗，絕不阻擋點擊） -->
+    <section id="islandDetailSection" class="is-hidden reading-stage flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 pb-28">
+      <!-- 島嶼頂部導覽列 -->
+      <div class="paper-texture rounded-3xl border-2 border-[#C29653]/55 shadow-lg overflow-hidden">
+        <div class="px-4 sm:px-7 py-4 bg-gradient-to-r from-[#EFE7D6] via-[#F7F2E6] to-[#EFE7D6] border-b border-[#C29653]/35 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="detailBadge" class="w-11 h-11 rounded-2xl bg-[#3F635A] text-[#FCF9F2] font-serif-title font-black text-lg flex items-center justify-center shadow-sm shrink-0">一</span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="detailDifficulty" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#C29653]/20 text-[#7C5A21]">入門暖身</span>
+                <span id="detailSeal" class="is-hidden seal-stamp text-[11px] px-2 py-0.5 rounded">已閱蓋印</span>
+              </div>
+              <h2 id="detailTitle" class="font-serif-title font-black text-lg sm:text-2xl text-[#263B4A] mt-0.5">啟航島</h2>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="detailMarkDoneBtn" type="button" class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#B64536] hover:bg-[#983628] text-[#FCF9F2] font-bold text-xs sm:text-sm shadow-sm transition">
+              蓋上硃砂印
+            </button>
+            <button id="detailBackMapBtn" type="button" class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#263B4A] hover:bg-[#1B2C38] text-[#FCF9F2] font-bold text-xs sm:text-sm transition">
+              返回群島地圖
+            </button>
+          </div>
+        </div>
+
+        <!-- 島嶼動態內容容器 -->
+        <div id="detailBody" class="p-4 sm:p-7 space-y-5"></div>
+
+        <!-- 島嶼底部上下島切換 -->
+        <div class="px-4 sm:px-7 py-3.5 bg-[#F1EADB] border-t border-[#C29653]/35 flex items-center justify-between gap-2">
+          <button id="prevIslandBtn" type="button" class="cursor-pointer px-4 py-2 rounded-xl bg-white hover:bg-[#FAF6EC] border border-[#3F635A]/25 text-[#263B4A] font-bold text-sm transition disabled:opacity-40">
+            ← 上一座島
+          </button>
+          <button id="nextIslandBtn" type="button" class="cursor-pointer px-4 py-2 rounded-xl bg-[#3F635A] hover:bg-[#2F4E46] text-[#FCF9F2] font-bold text-sm transition disabled:opacity-40">
+            下一座島 →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 右下角可收合懸浮古樂膠囊（z-index: 1100） ==================== -->
+  <div id="floatingMusicCapsule" class="floating-capsule flex flex-col items-end gap-2">
+    <!-- 展開面板 -->
+    <div id="musicExpandedPanel" class="paper-texture rounded-2xl border-2 border-[#C29653]/75 shadow-2xl p-3 w-[250px] space-y-2.5">
+      <div class="flex items-center justify-between border-b border-[#C29653]/30 pb-1.5">
+        <span class="font-serif-title font-black text-xs text-[#263B4A]">靜心古風五聲雅樂</span>
+        <button id="collapseMusicBtn" type="button" class="cursor-pointer text-xs font-bold text-[#586569] hover:text-[#B64536] px-1.5 py-0.5 rounded">收合</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="floatMusicToggle" type="button" class="cursor-pointer flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-[#3F635A] hover:bg-[#2F4E46] text-[#FCF9F2] text-xs font-bold transition">
+          <span id="floatMusicWave" class="flex items-end gap-[2px] h-3.5 text-[#F5D38E] paused-wave" aria-hidden="true">
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+          </span>
+          <span id="floatMusicLabel">開啟古樂</span>
+        </button>
+        <button id="floatMusicTest" type="button" class="cursor-pointer py-2 px-2.5 rounded-xl bg-[#C29653]/25 hover:bg-[#C29653]/40 text-[#7C5A21] text-xs font-bold transition">
+          撥弦
+        </button>
+      </div>
+      <button id="floatMusicMode" type="button" class="cursor-pointer w-full py-1.5 px-2.5 rounded-xl bg-[#EFE7D6] hover:bg-[#E4D7BE] text-[#263B4A] text-xs font-bold transition">
+        曲風：平湖秋月（古箏獨奏）
+      </button>
+      <div class="flex items-center gap-2 text-xs font-bold text-[#3F635A]">
+        <span>音量</span>
+        <input id="musicVolumeSlider" type="range" min="0" max="100" value="75" class="ink-slider flex-1" aria-label="音量調整" />
+        <span id="musicVolumeText" class="w-8 text-right">75%</span>
+      </div>
+    </div>
+
+    <!-- 收合狀態按鈕 -->
+    <button id="expandMusicBtn" type="button" class="is-hidden cursor-pointer flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#263B4A] text-[#FCF9F2] border-2 border-[#C29653] shadow-xl text-xs font-bold hover:scale-105 transition">
+      <span>展開古樂</span>
+    </button>
+  </div>
+
+  <script>
+    /* =========================================================================
+       一、純原生 Web Audio API 五聲音階古風靜心雅樂引擎（D宮調式）
+       ========================================================================= */
+    class AncientMusicEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.dryGain = null;
+        this.delayNode = null;
+        this.compressor = null;
+        this.isPlaying = false;
+        this.volume = 0.75;
+        this.mode = 'solo'; // 'solo' 平湖秋月 | 'duet' 空谷幽蘭
+        this.timerId = null;
+        this.fluteTimerId = null;
+        this.stepIndex = 0;
+
+        this.scale = {
+          D3: 146.83, E3: 164.81, Fs3: 185.00, A3: 220.00, B3: 246.94,
+          D4: 293.66, E4: 329.63, Fs4: 369.99, A4: 440.00, B4: 493.88,
+          D5: 587.33, E5: 659.25, Fs5: 739.99, A5: 880.00
+        };
+
+        this.melodySolo = [
+          [['D4'], 1.0, 'D3'], [['Fs4'], 1.0, null], [['A4'], 1.5, null], [['B4'], 0.5, null],
+          [['A4'], 2.0, 'A3'], [['Fs4'], 1.0, null], [['E4'], 1.0, null],
+          [['D4'], 1.5, 'D3'], [['E4'], 0.5, null], [['Fs4'], 1.0, null], [['A4'], 1.0, null],
+          [['D5'], 2.0, 'D3'], [['B4'], 1.0, null], [['A4'], 1.0, null],
+          [['Fs4'], 1.5, 'A3'], [['A4'], 0.5, null], [['B4'], 1.0, null], [['D5'], 1.0, null],
+          [['E5'], 2.0, 'A3'], [['D5'], 1.0, null], [['B4'], 1.0, null],
+          [['A4'], 1.5, 'D3'], [['Fs4'], 0.5, null], [['E4'], 1.0, null], [['Fs4'], 1.0, null],
+          [['D4'], 3.0, 'D3'], [[], 1.0, null]
+        ];
+
+        this.melodyDuet = [
+          [['A4'], 1.5, 'D3'], [['B4'], 0.5, null], [['D5'], 1.5, null], [['E5'], 0.5, null],
+          [['Fs5'], 2.0, 'A3'], [['E5'], 1.0, null], [['D5'], 1.0, null],
+          [['B4'], 1.5, 'B3'], [['A4'], 0.5, null], [['Fs4'], 1.5, null], [['E4'], 0.5, null],
+          [['D4'], 2.5, 'D3'], [[], 1.5, null],
+          [['D4'], 1.0, 'D3'], [['E4'], 1.0, null], [['Fs4'], 1.0, null], [['A4'], 1.0, null],
+          [['B4'], 1.5, 'A3'], [['A4'], 0.5, null], [['Fs4'], 2.0, null],
+          [['E4'], 1.5, 'A3'], [['Fs4'], 0.5, null], [['A4'], 1.0, null], [['E4'], 1.0, null],
+          [['D4'], 3.0, 'D3'], [[], 1.0, null]
+        ];
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.value = -16;
+          this.compressor.knee.value = 20;
+          this.compressor.ratio.value = 4;
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.volume * 0.72), this.ctx.currentTime);
+
+          this.dryGain = this.ctx.createGain();
+          this.dryGain.gain.setValueAtTime(0.88, this.ctx.currentTime);
+
+          this.delayNode = this.ctx.createDelay(1.0);
+          this.delayNode.delayTime.setValueAtTime(0.36, this.ctx.currentTime);
+
+          const delayFilter = this.ctx.createBiquadFilter();
+          delayFilter.type = 'lowpass';
+          delayFilter.frequency.setValueAtTime(1600, this.ctx.currentTime);
+
+          const feedback = this.ctx.createGain();
+          feedback.gain.setValueAtTime(0.24, this.ctx.currentTime);
+
+          const wetGain = this.ctx.createGain();
+          wetGain.gain.setValueAtTime(0.32, this.ctx.currentTime);
+
+          this.dryGain.connect(this.compressor);
+          this.delayNode.connect(delayFilter);
+          delayFilter.connect(feedback);
+          feedback.connect(this.delayNode);
+          delayFilter.connect(wetGain);
+          wetGain.connect(this.compressor);
+
+          this.compressor.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return true;
+      }
+
+      pluckGuzheng(noteName, offsetSec = 0, vel = 0.68) {
+        if (!this.ctx) return;
+        const freq = this.scale[noteName];
+        if (!freq) return;
+        const now = this.ctx.currentTime + offsetSec;
+
+        const oscSin = this.ctx.createOscillator();
+        const oscTri = this.ctx.createOscillator();
+        const oscHarm = this.ctx.createOscillator();
+        const triGain = this.ctx.createGain();
+        const harmGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        const env = this.ctx.createGain();
+
+        oscSin.type = 'sine';
+        oscSin.frequency.setValueAtTime(freq, now);
+        oscTri.type = 'triangle';
+        oscTri.frequency.setValueAtTime(freq, now);
+        oscHarm.type = 'sine';
+        oscHarm.frequency.setValueAtTime(freq * 2, now);
+
+        triGain.gain.setValueAtTime(0.42, now);
+        harmGain.gain.setValueAtTime(0.14, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(2600, freq * 4.2), now);
+        filter.frequency.setTargetAtTime(Math.max(420, freq * 1.25), now + 0.05, 0.55);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(Math.max(0.0001, vel * 0.36), now + 0.015);
+        env.gain.setTargetAtTime(0.0001, now + 0.03, 0.52);
+
+        oscSin.connect(filter);
+        oscTri.connect(triGain);
+        triGain.connect(filter);
+        oscHarm.connect(harmGain);
+        harmGain.connect(filter);
+        filter.connect(env);
+        env.connect(this.dryGain);
+        env.connect(this.delayNode);
+
+        oscSin.start(now); oscTri.start(now); oscHarm.start(now);
+        oscSin.stop(now + 2.4); oscTri.stop(now + 2.4); oscHarm.stop(now + 2.4);
+      }
+
+      pluckBass(noteName, offsetSec = 0) {
+        if (!this.ctx) return;
+        const freq = this.scale[noteName];
+        if (!freq) return;
+        const now = this.ctx.currentTime + offsetSec;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const env = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(620, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.22, now + 0.035);
+        env.gain.setTargetAtTime(0.0001, now + 0.08, 0.75);
+
+        osc.connect(filter); filter.connect(env);
+        env.connect(this.dryGain); env.connect(this.delayNode);
+        osc.start(now); osc.stop(now + 3.0);
+      }
+
+      playXiaoPad() {
+        if (!this.ctx || !this.isPlaying || this.mode !== 'duet') return;
+        const notes = ['D4', 'A4', 'Fs4', 'E4', 'D5'];
+        const freq = this.scale[notes[Math.floor(Math.random() * notes.length)]];
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        const env = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        lfo.type = 'sine';
+        lfo.frequency.setValueAtTime(4.2, now);
+        lfoGain.gain.setValueAtTime(2.5, now);
+        lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1100, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.085, now + 1.5);
+        env.gain.setTargetAtTime(0.0001, now + 3.2, 1.1);
+
+        osc.connect(filter); filter.connect(env);
+        env.connect(this.dryGain); env.connect(this.delayNode);
+        osc.start(now); lfo.start(now);
+        osc.stop(now + 6.4); lfo.stop(now + 6.4);
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying) return;
+        const seq = this.mode === 'solo' ? this.melodySolo : this.melodyDuet;
+        const [notes, beats, bass] = seq[this.stepIndex % seq.length];
+        if (bass) this.pluckBass(bass, 0.01);
+        notes.forEach((n, i) => this.pluckGuzheng(n, 0.02 + i * 0.07, 0.62));
+        this.stepIndex = (this.stepIndex + 1) % seq.length;
+        this.timerId = setTimeout(() => this.scheduleNext(), Math.max(420, beats * 850));
+      }
+
+      start() {
+        if (!this.ensureContext()) return false;
+        if (this.isPlaying) return true;
+        this.isPlaying = true;
+        this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+        this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.72), this.ctx.currentTime, 0.04);
+        // 按下即響：五聲上行琶音 D4 -> F#4 -> A4 -> D5
+        ['D4', 'Fs4', 'A4', 'D5'].forEach((n, i) => this.pluckGuzheng(n, 0.02 + i * 0.11, 0.74));
+        clearTimeout(this.timerId);
+        this.timerId = setTimeout(() => this.scheduleNext(), 1100);
+        clearInterval(this.fluteTimerId);
+        this.fluteTimerId = setInterval(() => this.playXiaoPad(), 6200);
+        if (this.mode === 'duet') setTimeout(() => this.playXiaoPad(), 1400);
+        return true;
+      }
+
+      stop() {
+        this.isPlaying = false;
+        clearTimeout(this.timerId);
+        clearInterval(this.fluteTimerId);
+        if (this.ctx && this.masterGain) {
+          this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.12);
+        }
+      }
+
+      testPluck() {
+        if (!this.ensureContext()) return false;
+        this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.72), this.ctx.currentTime, 0.02);
+        this.pluckGuzheng('D4', 0.01, 0.75);
+        this.pluckGuzheng('A4', 0.13, 0.68);
+        return true;
+      }
+
+      toggleMode() {
+        this.mode = this.mode === 'solo' ? 'duet' : 'solo';
+        this.stepIndex = 0;
+        if (this.isPlaying && this.mode === 'duet') this.playXiaoPad();
+        return this.mode;
+      }
+
+      setVolume(val) {
+        this.volume = val / 100;
+        if (this.ctx && this.masterGain) {
+          this.masterGain.gain.setTargetAtTime(this.isPlaying ? Math.max(0.0001, this.volume * 0.72) : 0.0001, this.ctx.currentTime, 0.05);
+        }
+      }
+    }
+
+    const musicEngine = new AncientMusicEngine();
+
+    /* =========================================================================
+       二、八大主題島嶼定義
+       ========================================================================= */
+    const ISLANDS = [
+      { key: 'qihang', num: '一', name: '啟航島', subtitle: '題解與破題導讀', difficulty: '★ 入門暖身', x: 185, y: 220, floatClass: 'island-float-a', landmark: 'lantern' },
+      { key: 'zuozhe', num: '二', name: '作者島', subtitle: '琦君與懷舊散文', difficulty: '★ 入門認識', x: 395, y: 160, floatClass: 'island-float-b', landmark: 'brush' },
+      { key: 'zihai', num: '三', name: '字海島', subtitle: '二十組字音字形卡', difficulty: '★☆ 基礎打底', x: 275, y: 410, floatClass: 'island-float-b', landmark: 'scroll' },
+      { key: 'chuchun', num: '四', name: '初春島', subtitle: '第1～3段・童年與登場', difficulty: '★★ 故事起點', x: 485, y: 330, floatClass: 'island-float-a', landmark: 'hearth', paraRange: [1, 2, 3] },
+      { key: 'xialan', num: '五', name: '夏瀾島', subtitle: '第4～6段・衝突與冷戰', difficulty: '★★☆ 衝突交鋒', x: 695, y: 210, floatClass: 'island-float-b', landmark: 'corridor', paraRange: [4, 5, 6] },
+      { key: 'qiushuang', num: '六', name: '秋霜島', subtitle: '第7～10段・轉折與憐憫', difficulty: '★★☆ 轉折憐憫', x: 675, y: 450, floatClass: 'island-float-a', landmark: 'window', paraRange: [7, 8, 9, 10] },
+      { key: 'dongwu', num: '七', name: '冬悟島', subtitle: '第11～13段・和解與悟道', difficulty: '★★★ 和解悟道', x: 915, y: 290, floatClass: 'island-float-b', landmark: 'comb', paraRange: [11, 12, 13] },
+      { key: 'chengming', num: '八', name: '澄明島', subtitle: '賞析・解構・三階評量', difficulty: '★★★ 總整理驗收', x: 905, y: 500, floatClass: 'island-float-a', landmark: 'tower' }
+    ];
+
+    /* =========================================================================
+       三、字海島：二十組必考字音字形翻翻卡
+       ========================================================================= */
+    const VOCAB_CARDS = [
+      { id: 'v1', word: '髻', zy: 'ㄐㄧˋ', radical: '髟部', level: '必考', meaning: '盤在頭頂或腦後的髮結。', example: '白天盤成了一個螺絲似的尖髻兒。', compare: '髻（ㄐㄧˋ，髮結）／詰（ㄐㄧㄝˊ，質問）／拮（ㄐㄧㄝˊ，拮据）' },
+      { id: 'v2', word: '挨著', zy: 'ㄞ', radical: '手部', level: '基礎', meaning: '靠近、緊貼著。', example: '我睡覺時挨著母親的肩膀。', compare: '挨（ㄞ，靠近）／挨打（ㄞˊ，遭受）' },
+      { id: 'v3', word: '乾癟', zy: 'ㄅㄧㄝˇ', radical: '广部', level: '易錯', meaning: '乾枯瘦小、不飽滿的樣子。', example: '比如我的五叔婆吧，她既矮小又乾癟。', compare: '癟（ㄅㄧㄝˇ，乾枯）／撇（ㄆㄧㄝˇ，拋棄）' },
+      { id: 'v4', word: '一小撮', zy: 'ㄘㄨㄛ', radical: '手部', level: '必考', meaning: '計算成叢毛髮或少量細碎物的量詞。', example: '只剩後腦勺一小撮頭髮。', compare: '撮（ㄘㄨㄛ，一小撮）／綴（ㄓㄨㄟˋ，點綴）／啜（ㄔㄨㄛˋ，啜泣）' },
+      { id: 'v5', word: '衝她看', zy: 'ㄔㄨㄥˋ', radical: '行部', level: '必考', meaning: '對著、朝著。', example: '我連看都不敢衝她看一眼。', compare: '衝（ㄔㄨㄥˋ，對著）／衝鋒（ㄔㄨㄥ，向前直闖）' },
+      { id: 'v6', word: '一綹綹', zy: 'ㄌㄧㄡˇ', radical: '糸部', level: '必考', meaning: '一束束、一縷縷的頭髮。', example: '一綹綹的短髮不時拂著她白嫩的面頰。', compare: '綹（ㄌㄧㄡˇ，一束髮）／柳（ㄌㄧㄡˇ，柳樹）／遛（ㄌㄧㄡˋ，散步）' },
+      { id: 'v7', word: '攏一下', zy: 'ㄌㄨㄥˇ', radical: '手部', level: '基礎', meaning: '用手收聚、整理頭髮。', example: '她瞇起眼睛，用手背攏一下。', compare: '攏（ㄌㄨㄥˇ，收聚）／籠（ㄌㄨㄥˊ，籠子）' },
+      { id: 'v8', word: '翡翠', zy: 'ㄈㄟˇ ㄘㄨㄟˋ', radical: '羽部', level: '基礎', meaning: '色澤翠綠的珍貴玉石。', example: '她送母親一對翡翠耳環。', compare: '翡（ㄈㄟˇ，翡翠）／誹（ㄈㄟˇ，誹謗）／斐（ㄈㄟˇ，斐然）' },
+      { id: 'v9', word: '兩鬢', zy: 'ㄅㄧㄣˋ', radical: '髟部', level: '基礎', meaning: '臉頰兩旁靠近耳朵的頭髮。', example: '兩鬢像蟬翼似的遮住一半耳朵。', compare: '鬢（ㄅㄧㄣˋ，鬢髮）／濱（ㄅㄧㄣ，水邊）／繽（ㄅㄧㄣ，繽紛）' },
+      { id: 'v10', word: '榻床', zy: 'ㄊㄚˋ', radical: '木部', level: '易錯', meaning: '狹長而較矮的床，多供小憩或坐臥。', example: '父親坐在紫檀木榻床上。', compare: '榻（ㄊㄚˋ，床榻）／塌（ㄊㄚ，倒塌）／蹋（ㄊㄚˋ，糟蹋）' },
+      { id: 'v11', word: '高高擱在', zy: 'ㄍㄜ', radical: '手部', level: '基礎', meaning: '放置、擺放。', example: '母親卻把它高高擱在櫥背上。', compare: '擱（ㄍㄜ，放置）／閣（ㄍㄜˊ，樓閣）' },
+      { id: 'v12', word: '泛胃', zy: 'ㄈㄢˋ', radical: '水部', level: '基礎', meaning: '同「反胃」，覺得噁心想吐。', example: '這種新式的頭油，我聞了就泛胃。', compare: '泛（ㄈㄢˋ，湧起）／貶（ㄅㄧㄢˇ，降低）' },
+      { id: 'v13', word: '嬝嬝婷婷', zy: 'ㄋㄧㄠˇ', radical: '女部', level: '必考', meaning: '同「嫋嫋」，形容女子體態輕盈柔美。', example: '襯托著姨娘細潔的肌膚，嬝嬝婷婷的水蛇腰兒。', compare: '嬝（ㄋㄧㄠˇ，輕盈）／裊（ㄋㄧㄠˇ，煙氣繚繞）' },
+      { id: 'v14', word: '噘起', zy: 'ㄐㄩㄝ', radical: '口部', level: '必考', meaning: '翹起嘴唇，表示生氣或不滿。', example: '她噘起厚嘴脣走了。', compare: '噘（ㄐㄩㄝ，翹嘴）／厥（ㄐㄩㄝˊ，昏厥）／蹶（ㄐㄩㄝˊ，一蹶不振）' },
+      { id: 'v15', word: '悶葫蘆', zy: 'ㄇㄣˋ', radical: '心部', level: '易錯', meaning: '比喻不愛說話、把心事全藏起來的人。', example: '母親像個悶葫蘆似的一句也不搭腔。', compare: '悶（ㄇㄣˋ，煩悶沉默）／悶熱（ㄇㄣ，不透氣）' },
+      { id: 'v16', word: '琅琅', zy: 'ㄌㄤˊ', radical: '玉部', level: '易錯', meaning: '形容清脆響亮的笑語聲或讀書聲。', example: '不時飄來父親和姨娘琅琅的笑語聲。', compare: '琅（ㄌㄤˊ，清脆聲）／朗（ㄌㄤˇ，明亮）' },
+      { id: 'v17', word: '絮絮叨叨', zy: 'ㄒㄩˋ ㄉㄠ', radical: '糸部', level: '易錯', meaning: '說話瑣碎、一直說個不停的樣子。', example: '絮絮叨叨地和我談著母親的近況。', compare: '絮（ㄒㄩˋ，棉絮）／恕（ㄕㄨˋ，寬恕）' },
+      { id: 'v18', word: '依傍', zy: 'ㄅㄤˋ', radical: '人部', level: '必考', meaning: '依靠、憑藉。', example: '一朝失去了依傍，她的空虛落寞之感。', compare: '傍（ㄅㄤˋ，依靠）／旁（ㄆㄤˊ，旁邊）／滂（ㄆㄤ，大雨）' },
+      { id: 'v19', word: '怔怔', zy: 'ㄌㄥˋ', radical: '心部', level: '必考', meaning: '發呆、出神愣住的樣子（本課讀ㄌㄥˋ）。', example: '我怔怔地望著她，想起她美麗的橫愛司髻。', compare: '怔（ㄌㄥˋ，發呆，又讀ㄓㄥ）／症（ㄓㄥˋ，病症）' },
+      { id: 'v20', word: '愀然', zy: 'ㄑㄧㄠˇ', radical: '心部', level: '必考', meaning: '臉色改變、呈現憂愁淒涼的樣子。', example: '她愀然一笑說：「我還要那樣時髦幹什麼。」', compare: '愀（ㄑㄧㄠˇ，憂愁）／揪（ㄐㄧㄡ，緊抓）／瞅（ㄔㄡˇ，看）' }
+    ];
+
+    /* =========================================================================
+       四、龍騰高一上〈髻〉第1段～第13段完整原文（一字不漏）與互動解析
+       ========================================================================= */
+    const PARAGRAPHS = [
+      {
+        num: 1, part: '起', islandKey: 'chuchun', title: '第1段｜雙妹牌髮油與童年安全感',
+        timePlace: '童年・浙江永嘉鄉下', hairVisual: '母親：粗長辮子、螺絲尖髻兒、雙妹牌生髮油',
+        summary: '寫母親年輕時烏黑茂密的青絲與樸素的螺絲尖髻，以及童年挨著母親聞著髮油味入睡的滿滿安全感。',
+        examPoint: '「青絲」借代黑髮；「雙妹牌生髮油」是日後對比姨娘「三花牌髮油」的關鍵伏筆。',
+        fullText: '母親年輕的時候，一把青絲梳一條又粗又長的辮子，白天盤成了一個螺絲似的尖髻兒，高高地翹起在後腦，晚上就放下來掛在背後。我睡覺時挨著母親的肩膀，手指頭繞著她的長髮梢玩兒，雙妹牌生髮油的香氣混和著油垢味直薰我的鼻子。有點兒難聞，卻有一份母親陪伴著我的安全感，我就呼呼地睡著了。',
+        rubyMap: { '髻': 'ㄐㄧˋ', '挨': 'ㄞ' },
+        keySentences: [
+          {
+            quote: '一把青絲梳一條又粗又長的辮子，白天盤成了一個螺絲似的尖髻兒',
+            plain: '媽媽年輕時有一頭又黑又濃密的好頭髮，白天就樸素地把長辮子盤成一個像螺絲一樣尖尖的髮髻。',
+            rhetoric: '借代（「青絲」借代烏黑長髮）＋譬喻（螺絲似的尖髻兒）。',
+            heart: '開頭先寫母親年輕時美麗濃密的青絲，是為了和後面母親老去剪短髮、白髮如銀形成強烈對比。',
+            exam: '「螺絲似的尖髻兒」展現母親樸實、節儉、傳統的鄉下婦女特質。'
+          },
+          {
+            quote: '雙妹牌生髮油的香氣混和著油垢味直薰我的鼻子。有點兒難聞，卻有一份母親陪伴著我的安全感',
+            plain: '平價髮油混著久沒洗頭的油味，其實有點不好聞，但對小小的我來說，聞到這個味道就知道媽媽在身邊，安心到馬上睡著。',
+            rhetoric: '嗅覺摹寫＋映襯（有點兒難聞對比滿滿安全感）。',
+            heart: '愛能把原本不好聞的味道，變成最懷念的「媽媽味」，表現童年純粹的依戀。',
+            exam: '「雙妹牌」對照第五段姨娘的「三花牌」，是貫串全文的對比細節。'
+          }
+        ],
+        psychology: { mother: '年輕健康、樸實安分，生活重心全在家庭與女兒身上。', concubine: '尚未登場。', author: '年幼天真，滿心都是對母親的依賴與安全感。' },
+        quickQuiz: { q: '第1段中，髮油混著油垢味明明「有點兒難聞」，為什麼作者卻能呼呼睡著？', options: ['因為鄉下太累了', '因為那是母親陪伴在身邊的安全感', '因為作者鼻子過敏聞不太到'], ans: 1, explain: '答對了！那股味道連結了母親的體溫與陪伴，是童年最安心的記憶。' }
+      },
+      {
+        num: 2, part: '起', islandKey: 'chuchun', title: '第2段｜七夕洗頭、五叔婆反襯與水鑽夢',
+        timePlace: '每年七月初七・鄉下廚房', hairVisual: '母親：烏油油如緞柔髮（反襯乾癟稀疏的五叔婆）',
+        summary: '寫鄉下七夕才能洗頭的習俗，藉五叔婆光禿稀疏的頭頂反襯母親烏亮俏麗的秀髮，並幻想爸爸買水鑽髮夾給媽媽。',
+        examPoint: '寫「五叔婆」是經典的「以醜襯美（反襯）」；母親「一年洗一次頭」對比姨娘「一個月洗好多次」。',
+        fullText: '每年的七月初七，母親才痛痛快快地洗一次頭。鄉下人的規矩，平常日子可不能洗頭。如洗了頭，髒水流到陰間，閻王要把它儲存起來，等你死以後去喝，只有七月初七洗的頭，髒水才流向東海去。所以一到七月七，家家戶戶的女人都要有一大半天披頭散髮。有的女人披著頭髮美得跟葡萄仙子一樣，有的卻像醜八怪。比如我的五叔婆吧，她既矮小又乾癟，頭髮掉了一大半，卻用墨炭畫出一個四四方方的額角，又把樹皮似的頭頂全抹黑了。洗過頭以後，墨炭全沒有了，亮著半個光禿禿的頭頂，只剩後腦勺一小撮頭髮，飄在背上，在廚房裡搖來晃去幫我母親做飯，我連看都不敢衝她看一眼。可是母親烏油油的柔髮卻像一匹緞子似的垂在肩頭，微風吹來，一綹綹的短髮不時拂著她白嫩的面頰。她瞇起眼睛，用手背攏一下，一會兒又飄過來了。她是近視眼，瞇縫眼兒的時候格外的俏麗。我心裡在想，如果爸爸在家，看見媽媽這一頭烏亮的好髮，一定會上街買一對亮晶晶的水鑽髮夾給她，要她戴上。媽媽一定是戴上了一會兒就不好意思地摘下來。那麼這一對水鑽夾子，不久就會變成我扮新娘的「頭面」了。',
+        rubyMap: { '癟': 'ㄅㄧㄝˇ', '撮': 'ㄘㄨㄛ', '衝': 'ㄔㄨㄥˋ', '綹': 'ㄌㄧㄡˇ', '攏': 'ㄌㄨㄥˇ' },
+        keySentences: [
+          {
+            quote: '每年的七月初七，母親才痛痛快快地洗一次頭。',
+            plain: '因為遵守鄉下傳統迷信（怕髒水流到陰間），媽媽一年才痛快洗一次頭。',
+            rhetoric: '民俗細節描寫，並為第五段「姨娘一個月洗好多次頭」埋下強烈對比。',
+            heart: '母親是標準守舊、認命、循規蹈矩的傳統鄉下女性。',
+            exam: '段考常考：母親一年七夕洗一次，對比姨娘一個月洗好多次。'
+          },
+          {
+            quote: '可是母親烏油油的柔髮卻像一匹緞子似的垂在肩頭',
+            plain: '相較於光禿禿的五叔婆，媽媽的頭髮像黑亮絲緞般滑順垂在肩頭，微風吹過格外俏麗動人。',
+            rhetoric: '映襯（反襯）＋譬喻（像一匹緞子）。',
+            heart: '作者先寫五叔婆的乾癟，就是要大聲告訴讀者：媽媽年輕時其實非常漂亮！',
+            exam: '超必考！寫五叔婆的作用＝「以醜襯美（反襯）」，凸顯母親年輕時的俏麗。'
+          },
+          {
+            quote: '如果爸爸在家，看見媽媽這一頭烏亮的好髮，一定會上街買一對亮晶晶的水鑽髮夾給她',
+            plain: '小時候的我天真地想：爸爸看到媽媽這麼美，一定會買亮晶晶的髮夾送她，最後還會變成我扮新娘的玩具！',
+            rhetoric: '伏筆與反差鋪墊（滿心期待對比下一段殘酷落空）。',
+            heart: '越期待爸爸疼愛媽媽，下一段爸爸沒買髮夾反而帶回姨娘時，衝擊就越大。',
+            exam: '「頭面」指舊時婦女頭上的全套首飾。此處承上啟下引出第三段。'
+          }
+        ],
+        psychology: { mother: '在鄉下廚房雖忙碌，但心情單純自在，瞇縫眼兒時流露自然俏麗。', concubine: '尚未登場。', author: '覺得媽媽好美，滿心期待爸爸回來疼愛媽媽。' },
+        quickQuiz: { q: '第2段花了不少篇幅描寫「五叔婆」光禿禿的頭頂，最主要的寫作目的是什麼？', options: ['記錄鄉下阿婆的趣事', '用五叔婆的稀黃乾癟，反襯母親烏亮俏麗的好頭髮', '說明廚房裡光線很暗'], ans: 1, explain: '完全正確！這就是最經典的「反襯」手法，讓母親的秀髮更耀眼。' }
+      },
+      {
+        num: 3, part: '起', islandKey: 'chuchun', title: '第3段｜水鑽落空、大蝙蝠橫愛司髻登場',
+        timePlace: '父親返家・風雲初起', hairVisual: '姨娘：蟬翼兩鬢＋橫愛司髻（像大蝙蝠）',
+        summary: '父親沒有買水鑽髮夾，卻帶回年輕時髦的姨娘；姨娘送翡翠耳環，母親收進抽屜絕不佩戴。',
+        examPoint: '把橫愛司髻比喻成「大蝙蝠」，暗示壓迫與陰影；「大概是她捨不得戴吧」是經典童稚視角。',
+        fullText: '父親不久回來了，沒有買水鑽髮夾，卻帶回一位姨娘。她的皮膚好細好白，一頭如雲的柔髮比母親的還要烏，還要亮。兩鬢像蟬翼似的遮住一半耳朵，梳向後面，挽一個大大的橫愛司髻，像一隻大蝙蝠撲蓋著她後半個頭。她送母親一對翡翠耳環。母親只把它收在抽屜裡從來不戴，也不讓我玩，我想大概是她捨不得戴吧。',
+        rubyMap: { '鬢': 'ㄅㄧㄣˋ', '翡翠': 'ㄈㄟˇ ㄘㄨㄟˋ' },
+        keySentences: [
+          {
+            quote: '父親不久回來了，沒有買水鑽髮夾，卻帶回一位姨娘。',
+            plain: '爸爸回來了，期待中的小禮物沒出現，卻直接帶回一個改變全家命運的新女人。',
+            rhetoric: '極簡白描＋強烈心理落差。',
+            heart: '短短二十字，像平靜湖面突然砸下大石頭，宣告單純幸福的鄉下歲月結束了。',
+            exam: '承接第二段的水鑽髮夾幻想，瞬間製造轉折與遺憾。'
+          },
+          {
+            quote: '挽一個大大的橫愛司髻，像一隻大蝙蝠撲蓋著她後半個頭。',
+            plain: '姨娘在腦後盤了時髦的大橫愛司髻，但在我眼裡卻像一隻陰森的大蝙蝠趴在頭上。',
+            rhetoric: '譬喻＋心理投射。',
+            heart: '把漂亮髮型比喻成「大蝙蝠撲蓋」，因為小作者本能地感到威脅與排斥，也暗喻陰影籠罩這個家！',
+            exam: '段考必考！將橫愛司髻喻為「大蝙蝠」，暗示姨娘帶給母親莫大壓力與陰影。'
+          },
+          {
+            quote: '母親只把它收在抽屜裡從來不戴，也不讓我玩，我想大概是她捨不得戴吧。',
+            plain: '姨娘送的翡翠耳環，媽媽鎖在抽屜裡不戴也不給我玩，小時候的我還以為她只是捨不得戴。',
+            rhetoric: '雙重視角（童年天真猜測對比成人讀懂真相）。',
+            heart: '那是情敵送的東西，母親心裡充滿屈辱與抗拒，怎麼可能是捨不得戴呢！',
+            exam: '高頻考題：「大概是她捨不得戴吧」展現童稚視角的天真，更反襯母親無聲的委屈。'
+          }
+        ],
+        psychology: { mother: '震驚受傷卻只能壓抑，用「收進抽屜不戴」默默抗拒。', concubine: '年輕漂亮、懂人情世故，送上翡翠耳環示好。', author: '對大蝙蝠髮髻感到壓迫；尚不懂母親不戴耳環的心痛。' },
+        quickQuiz: { q: '第3段作者把姨娘的「橫愛司髻」比喻成「大蝙蝠撲蓋著後半個頭」，暗示了什麼？', options: ['讚美姨娘像可愛小動物', '暗示姨娘的出現如陰影般帶來壓迫感與排斥心理', '說明姨娘的頭髮顏色很淡'], ans: 1, explain: '抓到重點了！蝙蝠給人陰森壓迫感，巧妙投射出家庭變天與作者的排斥。' }
+      },
+      {
+        num: 4, part: '承', islandKey: 'xialan', title: '第4段｜搬到杭州與三十歲的「鮑魚頭」',
+        timePlace: '搬到杭州大宅', hairVisual: '母親：才三十歲卻改梳老太太的「鮑魚頭」',
+        summary: '搬到杭州後父親嫌螺絲髻不像樣，母親三十歲便硬梳老太太的鮑魚頭，面對姨娘抿嘴笑與父親皺眉，說出心酸的「哪兒配」。',
+        examPoint: '母親故意顯老是「消極抗議」；父親「直皺眉頭」與姨娘「抿嘴兒笑」寫盡家庭冷暖。',
+        fullText: '我們全家搬到杭州以後，母親不必忙廚房，而且許多時候，父親要她出來招呼客人，她那尖尖的螺絲髻兒實在不像樣，所以父親一定要她改梳一個式樣。母親就請她的朋友張伯母給她梳了個鮑魚頭。在當時，鮑魚頭是老太太梳的，母親才過三十歲，卻要打扮成老太太，姨娘看了只是抿嘴兒笑，父親就直皺眉頭。我悄悄地問她：「媽，你為什麼不也梳個橫愛司髻，戴上姨娘送你的翡翠耳環呢？」母親沉著臉說：「你媽是鄉下人，哪兒配梳那種摩登的頭，戴那講究的耳環呢？」',
+        rubyMap: { '鮑': 'ㄅㄠˋ', '抿': 'ㄇㄧㄣˇ' },
+        keySentences: [
+          {
+            quote: '在當時，鮑魚頭是老太太梳的，母親才過三十歲，卻要打扮成老太太',
+            plain: '媽媽明明才剛過三十歲還很年輕，卻故意去梳阿嬤才梳的老氣「鮑魚頭」。',
+            rhetoric: '年齡與髮式的強烈反差。',
+            heart: '既然丈夫的心已不在自己身上，打扮得再時髦又給誰看？故意顯老是母親心灰意冷後的消極反抗！',
+            exam: '必考問答：母親才三十歲就梳鮑魚頭的原因＝對父親偏心姨娘的「無聲抗議」。'
+          },
+          {
+            quote: '姨娘看了只是抿嘴兒笑，父親就直皺眉頭。',
+            plain: '姨娘看到母親土氣的樣子偷偷竊笑，爸爸則是滿臉嫌棄直皺眉。',
+            rhetoric: '神態白描。',
+            heart: '一個「抿嘴兒笑」（得意嘲弄），一個「直皺眉頭」（嫌棄不滿），把母親孤立無援的處境寫得好心酸。',
+            exam: '對比第五、六段父親看姨娘「眼神裡全是笑」、「笑瞇了眼」，冷熱立判！'
+          },
+          {
+            quote: '母親沉著臉說：「你媽是鄉下人，哪兒配梳那種摩登的頭，戴那講究的耳環呢？」',
+            plain: '媽媽板起臉說：「我只是鄉下人，哪裡配得上那種時髦髮型和高級耳環呢？」',
+            rhetoric: '設問（激問）＋反話語氣。',
+            heart: '嘴上說「哪兒配」像是自卑，其實內心是在生氣與抗議：我才不屑去學她那一套！',
+            exam: '語言描寫：呈現母親既自卑又自尊、把滿腹醋意說成反話的複雜心理。'
+          }
+        ],
+        psychology: { mother: '被丈夫嫌棄土氣後自尊受創，用梳老太太頭與說反話做消極抵抗。', concubine: '年輕得寵，看見母親顯老藏不住優越感而抿嘴笑。', author: '天真提問，卻感受到母親沉著臉背後的委屈。' },
+        quickQuiz: { q: '母親說「你媽是鄉下人，哪兒配梳那種摩登的頭」，背後真正的情緒是什麼？', options: ['真心覺得姨娘比自己高貴', '自嘲中帶著對父親偏心的委屈、吃醋與不甘', '想回鄉下種田'], ans: 1, explain: '沒錯！這是傳統女性說不出大吵大鬧的話，只好用酸酸的反話保護受傷的自尊。' }
+      },
+      {
+        num: 5, part: '承', islandKey: 'xialan', title: '第5段｜羽毛扇、三花牌髮油與「聞了就泛胃」',
+        timePlace: '杭州大宅', hairVisual: '姨娘：月洗多次、粉紅大羽毛扇、三花牌髮油、油光閃亮愛司髻',
+        summary: '細寫姨娘月洗多次頭、丫頭扇風、父親笑著看她抽水煙的恩愛畫面；母親將姨娘送的三花牌髮油高高擱在櫥背。',
+        examPoint: '「高高擱在櫥背上」、「聞了就泛胃」是母親對姨娘強烈的排斥、嫉妒與自尊抗議。',
+        fullText: '姨娘洗頭從不揀七月初七。一個月裡都洗好多次頭。洗完後，一個小丫頭在旁邊用一把粉紅色大羽毛扇輕輕地扇著，輕柔的髮絲飄散開來，飄得人起一股軟綿綿的感覺。父親坐在紫檀木榻床上，端著水煙筒噗噗地抽著，不時偏過頭來看她，眼神裡全是笑。姨娘抹上三花牌髮油，香風四溢，然後坐正身子，對著鏡子盤上一個油光閃亮的愛司髻，我站在邊上都看呆了。姨娘遞給我一瓶三花牌髮油，叫我拿給母親，母親卻把它高高擱在櫥背上，說：「這種新式的頭油，我聞了就泛胃。」',
+        rubyMap: { '揀': 'ㄐㄧㄢˇ', '榻': 'ㄊㄚˋ', '擱': 'ㄍㄜ', '泛': 'ㄈㄢˋ' },
+        keySentences: [
+          {
+            quote: '父親坐在紫檀木榻床上，端著水煙筒噗噗地抽著，不時偏過頭來看她，眼神裡全是笑。',
+            plain: '爸爸悠閒地坐在名貴木床上抽水煙，一直轉頭看著姨娘，眼裡滿滿都是寵溺的笑意。',
+            rhetoric: '視覺＋聽覺摹寫（噗噗聲）＋對比映襯。',
+            heart: '前一段對母親「直皺眉頭」，這裡對姨娘「眼神裡全是笑」，丈夫的偏心一覽無遺！',
+            exam: '「眼神裡全是笑」與第四段「直皺眉頭」形成鮮明對比。'
+          },
+          {
+            quote: '母親卻把它高高擱在櫥背上，說：「這種新式的頭油，我聞了就泛胃。」',
+            plain: '媽媽把香噴噴的三花牌髮油塞到櫃子最遠看不見的地方，冷冷說聞了就想吐。',
+            rhetoric: '動作與語言刻畫心理。',
+            heart: '三花牌明明香風四溢，真正讓母親反胃的不是香味，而是「姨娘的味道」與「被施捨的屈辱」！',
+            exam: '必考分析：「高高擱在櫥背上」、「聞了就泛胃」＝強烈排斥與吃醋。'
+          }
+        ],
+        psychology: { mother: '拒絕接受情敵的禮物，內心醋意與委屈已達高點。', concubine: '享受優渥寵愛，送髮油給母親帶有一絲展現優越感的意味。', author: '客觀上覺得姨娘梳頭很美看到發呆，但更心疼母親的不快樂。' },
+        quickQuiz: { q: '三花牌髮油明明「香風四溢」，母親為什麼說「我聞了就泛胃」並高高擱在櫥背上？', options: ['因為髮油過期變質了', '因為那是姨娘用的味道，代表母親內心的嫉妒、反感與自尊抗議', '因為母親比較喜歡自己做髮油'], ans: 1, explain: '答對了！嗅覺的排斥其實就是心理的排斥。' }
+      },
+      {
+        num: 6, part: '承', islandKey: 'xialan', title: '第6段｜劉嫂陳嫂、長廊背對背與氣哭不敢說',
+        timePlace: '杭州雕花長廊', hairVisual: '姨娘：鳳凰／羽扇／同心／燕尾髻；母親：緊繃繃鮑魚頭',
+        summary: '寫劉嫂與陳嫂兩位包梳頭的對比、母親與姨娘在廊前背對背梳頭的冷戰名場面，以及陳嫂偷罵母親「老古董」讓我氣哭卻不敢告訴母親。',
+        examPoint: '杭州長廊「背對背」冷戰對比第十一段臺灣日式長廊；「不敢告訴母親」展現小琦君體貼護母。',
+        fullText: '母親不能常常麻煩張伯母，自己梳出來的鮑魚頭緊繃繃的，跟原先的螺絲髻相差有限，別說父親，連我看了都不順眼。那時姨娘已請了個包梳頭劉嫂。劉嫂頭上插一根大紅籤子，一雙大腳鴨子，托著個又矮又胖的身體，走起路來氣喘呼呼的。她每天早上十點鐘來，給姨娘梳各式各樣的頭，什麼鳳凰髻、羽扇髻、同心髻、燕尾髻，常常換樣子，襯托著姨娘細潔的肌膚，嬝嬝婷婷的水蛇腰兒，越發引得父親笑瞇了眼。劉嫂勸母親說：「大太太，你也梳個時髦點的式樣嘛。」母親搖搖頭，響也不響，她噘起厚嘴脣走了。母親不久也由張伯母介紹了一個包梳頭陳嫂。她年紀比劉嫂大，一張黃黃的大扁臉，嘴裡兩顆閃亮的金牙老露在外面，一看就是個愛說話的女人。她一邊梳一邊嘰哩呱啦地從趙老太爺的大少奶奶，說到李參謀長的三姨太，母親像個悶葫蘆似的一句也不搭腔，我卻聽得津津有味。有時劉嫂與陳嫂一起來了，母親和姨娘就在廊前背對著背同時梳頭。只聽姨娘和劉嫂有說有笑，這邊母親只是閉目養神。陳嫂越梳越沒勁兒，不久就辭工不來了，我還清清楚楚地聽見她對劉嫂說：「這麼老古董的鄉下太太，梳什麼包梳頭呢？」我都氣哭了，可是不敢告訴母親。',
+        rubyMap: { '嬝': 'ㄋㄧㄠˇ', '噘': 'ㄐㄩㄝ', '悶': 'ㄇㄣˋ' },
+        keySentences: [
+          {
+            quote: '母親和姨娘就在廊前背對著背同時梳頭。只聽姨娘和劉嫂有說有笑，這邊母親只是閉目養神。',
+            plain: '兩個人明明都在同一條走廊裡梳頭，卻誰也不看誰、背對著背；一邊熱鬧笑談，一邊安靜閉眼。',
+            rhetoric: '空間構圖象徵＋熱鬧與冷清的強烈映襯。',
+            heart: '「背對著背」是全篇最有電影畫面感的名場面！把兩個女人的仇視、隔閡與冷戰具體化在眼前。',
+            exam: '段考必考名場面：杭州長廊「背對背」冷戰，呼應第十一段臺灣日式長廊的相依。'
+          },
+          {
+            quote: '「這麼老古董的鄉下太太，梳什麼包梳頭呢？」我都氣哭了，可是不敢告訴母親。',
+            plain: '陳嫂辭工時私下嫌媽媽是「老古董」，我聽見氣到大哭，卻忍住一個字都不敢跟媽媽講。',
+            rhetoric: '細節寫親情（貼心懂事）。',
+            heart: '年幼的琦君雖然氣極了，但更怕媽媽聽到會更難過、更沒尊嚴，這份「不敢說」藏著滿滿對媽媽的體貼！',
+            exam: '必考心理題：「不敢告訴母親」表現作者小小年紀便體貼護母的善良。'
+          }
+        ],
+        psychology: { mother: '只能「閉目養神」掩飾孤單與不悅，像悶葫蘆般把苦全吞進肚子。', concubine: '天天換花髻、有說有笑，正處於人生最風光得寵的時期。', author: '心疼母親被傭人看輕而氣哭，更堅定地站在母親這邊。' },
+        quickQuiz: { q: '第6段「母親和姨娘就在廊前背對著背同時梳頭」，主要象徵什麼？', options: ['走廊太窄坐不下', '兩個女人之間毫無交集、勢同水火的冷戰與隔閡', '她們正在玩躲貓貓'], ans: 1, explain: '太準了！「背對著背」完美呈現兩人同住一屋卻心隔千里的冷戰狀態。' }
+      },
+      {
+        num: 7, part: '轉', islandKey: 'qiushuang', title: '第7段｜矮凳、黃楊木梳與理不清的愁緒',
+        timePlace: '杭州長廊・陳嫂離去後', hairVisual: '母親：由女兒墊凳梳最簡單的鮑魚頭',
+        summary: '我墊著矮凳替母親梳鮑魚頭，發現母親容顏憔悴不再笑，小小黃楊木梳怎麼也理不清母親心中的愁緒，對比走廊另一端父與姨娘的琅琅笑聲。',
+        examPoint: '「理」字雙關（梳理頭髮／理清愁緒）為全課修辭第一大重點；「琅琅笑語」以樂襯哀。',
+        fullText: '從那以後，我就墊著矮凳替母親梳頭，梳那最簡單的鮑魚頭。我點起腳尖，從鏡子裡望著母親。她的臉容已不像在鄉下廚房裡忙來忙去時那麼豐潤亮麗了，她的眼睛停在鏡子裡，望著自己出神，不再是瞇縫眼兒的笑了。我手中捏著母親的頭髮，一綹綹地梳理，可是我已懂得，一把小小黃楊木梳，再也理不清母親心中的愁緒。因為在走廊的那一邊，不時飄來父親和姨娘琅琅的笑語聲。',
+        rubyMap: { '綹': 'ㄌㄧㄡˇ', '琅': 'ㄌㄤˊ' },
+        keySentences: [
+          {
+            quote: '可是我已懂得，一把小小黃楊木梳，再也理不清母親心中的愁緒。',
+            plain: '我一邊慢慢替媽媽梳開打結的頭髮，心裡卻已經懂事地明白：這把小木梳能梳開頭髮，卻怎麼也梳不開媽媽心裡的難過。',
+            rhetoric: '雙關修辭（超級必考！）＋化抽象為具體。',
+            heart: '「理」字神來之筆！既是「梳理頭髮」，又是「理清愁緒」，把母女相依的無奈與早熟寫得讓人鼻酸。',
+            exam: '必考金句！「理」字一語雙關；也是第十二段「主動替姨娘梳頭」的重要伏筆！'
+          },
+          {
+            quote: '因為在走廊的那一邊，不時飄來父親和姨娘琅琅的笑語聲。',
+            plain: '偏偏就在母女無聲落寞的時候，走廊另一頭不斷傳來爸爸和姨娘清脆開心的笑聲。',
+            rhetoric: '聽覺摹寫＋以樂景襯哀情（映襯）。',
+            heart: '走廊此端寂靜心酸，走廊彼端笑聲清脆，這笑聲就像針一樣扎在母女心上。',
+            exam: '「琅琅」念二聲ㄌㄤˊ，形容清脆響亮的笑語聲。'
+          }
+        ],
+        psychology: { mother: '對鏡出神，內心已被長年的冷落與委屈掏空，失去往日光彩。', concubine: '在走廊另一端與父親歡笑。', author: '在替母親梳頭的瞬間突然長大懂事，深深體會母親的苦與自己的無力。' },
+        quickQuiz: { q: '「一把小小黃楊木梳，再也理不清母親心中的愁緒」運用了哪種修辭？', options: ['「理」字雙關（梳理頭髮／理清愁緒）', '誇飾修辭', '倒反修辭'], ans: 0, explain: '超棒！這句是〈髻〉段考出現率第一名的雙關修辭句！' }
+      },
+      {
+        num: 8, part: '轉', islandKey: 'qiushuang', title: '第8段｜寒暑假回家與手心愈來愈少的頭髮',
+        timePlace: '長大求學・寒暑假返家', hairVisual: '母親：頭髮捏在手心愈來愈少',
+        summary: '長大離家讀書後，寒暑假回家替母親梳頭，感覺手心裡的頭髮愈來愈少而一陣陣酸楚，但母女相依仍是世上最幸福的時光。',
+        examPoint: '以「手心髮量變少」的觸覺細節具體呈現歲月流逝與母親衰老。',
+        fullText: '我長大出外讀書以後，寒暑假回家，偶然給母親梳頭，頭髮捏在手心，總覺得愈來愈少。想起幼年時，每年七月初七看母親烏亮的柔髮飄在兩肩，她臉上快樂的神情，心裡不禁一陣陣酸楚。母親見我回來，愁苦的臉上卻不時展開笑容。無論如何，母女相依的時光總是最最幸福的。',
+        rubyMap: { '楚': 'ㄔㄨˇ' },
+        keySentences: [
+          {
+            quote: '頭髮捏在手心，總覺得愈來愈少。想起幼年時，每年七月初七看母親烏亮的柔髮飄在兩肩……心裡不禁一陣陣酸楚。',
+            plain: '每次放假回家幫媽媽梳頭，握在手裡的頭髮一次比一次少，想到小時候七夕媽媽那頭黑亮長髮和笑容，心裡就好酸好痛。',
+            rhetoric: '觸覺摹寫（捏在手心愈來愈少）＋今昔對比。',
+            heart: '透過「手心裡的髮量」直接摸到歲月的流逝與母親的衰老，比空喊「媽媽老了」還要催淚十倍。',
+            exam: '承接第二段七夕烏亮柔髮，逐步推進「有髻 → 髮少 → 剪髮」的衰老歷程。'
+          },
+          {
+            quote: '無論如何，母女相依的時光總是最最幸福的。',
+            plain: '不管家裡有多少煩心事，只要母女在一起就是世上最幸福的時光。',
+            rhetoric: '溫柔筆調（哀而不傷）。',
+            heart: '女兒是母親灰暗婚姻裡唯一的光，這段暖意也替下一段上海離別做鋪墊。',
+            exam: '展現琦君散文「即使在悲傷中仍珍視人間溫情」的敦厚特質。'
+          }
+        ],
+        psychology: { mother: '把所有慰藉寄託在女兒身上，見到女兒便暫時忘卻愁苦。', concubine: '（本段未出場）', author: '心疼母親迅速衰老，更加珍惜每一次能陪伴母親的寒暑假。' },
+        quickQuiz: { q: '第8段作者透過什麼具體的感官細節，察覺到母親真的衰老了？', options: ['聽到母親咳嗽', '替母親梳頭時，捏在手心的頭髮愈來愈少', '看到母親買了新衣服'], ans: 1, explain: '答對了！用觸覺細節寫衰老非常細膩動人。' }
+      },
+      {
+        num: 9, part: '轉', islandKey: 'qiushuang', title: '第9段｜上海月夜、剪去短髮與深秋毛衣',
+        timePlace: '深秋夜晚・上海求學宿舍', hairVisual: '母親：患風溼病，剪去稀疏短髮（不再盤髻）',
+        summary: '在上海求學接到母親來信，得知母親因風溼病剪去稀疏短髮；作者在淒淡月光下披上母親織的毛衣掉淚，慨嘆剪去了短髮卻剪不去滿懷悲緒。',
+        examPoint: '「又何嘗剪去滿懷的悲緒呢！」是標準的「激問」；秋夜冷對比毛衣暖是「以暖襯悲」。',
+        fullText: '在上海求學時，母親來信說她患了風溼病，手膀抬不起來，連最簡單的螺絲髻兒都盤不成樣，只好把稀稀疏疏的幾根短髮剪去了。我捧著信，坐在寄宿舍窗口淒淡的月光裡，寂寞地掉著眼淚。深秋的夜風吹來，我有點冷，披上母親為我織的軟軟的毛衣，渾身又暖和起來。可是母親老了，我卻不能隨侍在她身邊，她剪去了稀疏的短髮，又何嘗剪去滿懷的悲緒呢！',
+        rubyMap: { '溼': 'ㄕ', '淒': 'ㄑㄧ' },
+        keySentences: [
+          {
+            quote: '深秋的夜風吹來，我有點冷，披上母親為我織的軟軟的毛衣，渾身又暖和起來。',
+            plain: '秋天夜晚的風吹得我發冷，一披上媽媽親手織的柔軟毛衣，全身立刻暖了起來。',
+            rhetoric: '冷暖對比（深秋夜風的冷對比母親毛衣的暖）＋觸覺摹寫。',
+            heart: '毛衣越暖和，越顯得自己不在媽媽身邊的愧疚與心疼！這是「以暖襯悲」的高超寫法。',
+            exam: '必考對比：外在環境的冰冷，對照母親毛衣的溫暖母愛。'
+          },
+          {
+            quote: '她剪去了稀疏的短髮，又何嘗剪去滿懷的悲緒呢！',
+            plain: '媽媽雖然剪掉了剩下幾根稀疏的短髮，但心裡累積一輩子的悲傷，怎麼可能跟著一起剪掉呢？',
+            rhetoric: '設問（激問：答案在問題反面＝完全沒有剪去悲緒）。',
+            heart: '頭髮從濃密到稀疏再到剪光，象徵母親青春耗盡；偏偏頭髮沒了，心結與悲愁卻還在。',
+            exam: '超級必考修辭句！看到「又何嘗……呢！」就是標準的「激問」！'
+          }
+        ],
+        psychology: { mother: '病痛纏身連盤髮的力氣都沒了，卻仍掛念遠方女兒、親手織毛衣寄去。', concubine: '（本段未出場）', author: '遠在上海無法照顧母親，充滿思念、愧疚與深切同情。' },
+        quickQuiz: { q: '「她剪去了稀疏的短髮，又何嘗剪去滿懷的悲緒呢！」屬於哪一種設問？', options: ['懸問，作者也不知道', '激問，意思是「完全沒有剪去滿懷的悲緒」', '提問，後面緊接著回答'], ans: 1, explain: '太棒了！「又何嘗……呢！」是激問的超級關鍵詞，答案就在反面。' }
+      },
+      {
+        num: 10, part: '轉', islandKey: 'qiushuang', title: '第10段｜父逝後的白髮照片、香蕉卷與化恨為憐',
+        timePlace: '上海・父親去世後', hairVisual: '母親：白髮如銀；姨娘：灰布棉袍、戴白花、簡單香蕉卷',
+        summary: '姨娘來上海帶來母親白髮如銀的照片，父親去世後母親與姨娘反而成了患難相依的伴侶；看見脂粉不施、失去依傍的姨娘，作者從痛恨轉為無限憐憫。',
+        examPoint: '全篇最大情感轉折！作者憐憫姨娘的原因：母親自甘淡泊，姨娘享盡二十年富貴，一朝失依傍落差更大。',
+        fullText: '不久，姨娘因事來上海，帶來母親的照片。三年不見，母親已白髮如銀。我呆呆地凝視著照片，滿腔心事，卻無法向眼前的姨娘傾訴。她似乎很體諒我思母之情，絮絮叨叨地和我談著母親的近況。說母親心臟不太好，又有風溼病，所以體力已不大如前。我低頭默默地聽著，想想她就是使我母親一生鬱鬱不樂的人，可是我已經一點都不恨她了。因為自從父親去世以後，母親和姨娘反而成了患難相依的伴侶，母親早已不恨她了。我再仔細看看她，她穿著灰布棉袍，鬢邊戴著一朵白花，頸後垂著的再不是當年多采多姿的鳳凰髻或同心髻，而是一條簡簡單單的香蕉卷。她臉上脂粉不施，顯得十分哀戚，我對她不禁起了無限憐憫。因為她不像我母親是個自甘淡泊的女性，她隨著父親享受了近二十年的富貴榮華，一朝失去了依傍，她的空虛落寞之感，將更甚於我母親吧。',
+        rubyMap: { '絮': 'ㄒㄩˋ', '叨': 'ㄉㄠ', '傍': 'ㄅㄤˋ' },
+        keySentences: [
+          {
+            quote: '因為自從父親去世以後，母親和姨娘反而成了患難相依的伴侶，母親早已不恨她了。',
+            plain: '自從爸爸過世後，原本像仇人一樣的媽媽和姨娘，竟然互相照顧成了患難與共的夥伴，媽媽早就放下仇恨了。',
+            rhetoric: '全篇最大情節轉折！',
+            heart: '父親是兩人爭寵與心結的根源；當父親不在了，兩個同樣失去依靠的女人反而懂了彼此的孤單，化敵為友。',
+            exam: '必考轉折點：父親去世抽離了爭寵根源，母親寬厚放下怨懟，作者也跟著釋懷。'
+          },
+          {
+            quote: '她隨著父親享受了近二十年的富貴榮華，一朝失去了依傍，她的空虛落寞之感，將更甚於我母親吧。',
+            plain: '媽媽本來就習慣清淡安靜；可是姨娘過了二十年被捧在手心的富貴日子，突然失去爸爸這個靠山，從雲端跌下來，心裡的空虛一定比媽媽更痛苦吧！',
+            rhetoric: '深度人物心理對照。',
+            heart: '長大後的琦君跳出「誰對誰錯」，看見姨娘身為舊時代女子的身不由己與淒涼，展現極大同理心。',
+            exam: '段考必考問答題：作者為何對姨娘生出「無限憐憫」？「依傍」念ㄅㄤˋ！'
+          }
+        ],
+        psychology: { mother: '寬容淡泊，父逝後放下多年怨懟，與姨娘互相扶持。', concubine: '體諒琦君思母；失去父親依傍後脂粉不施、神情哀戚落寞。', author: '重大成長時刻！從小時候的怨恨敵視，昇華為對姨娘的「無限憐憫」。' },
+        quickQuiz: { q: '第10段中，作者為什麼覺得姨娘的空虛落寞之感「將更甚於我母親」？', options: ['因為姨娘不會做飯', '因為母親自甘淡泊，而姨娘享盡二十年富貴，一朝失去依傍落差更大', '因為姨娘在上海沒有朋友'], ans: 1, explain: '答對了！由盛轉衰的巨大落差讓姨娘更空虛，這正是作者憐憫她的原因。' }
+      },
+      {
+        num: 11, part: '合', islandKey: 'dongwu', title: '第11段｜臺灣日式長廊與「什麼是愛，什麼是恨」',
+        timePlace: '來臺灣以後・日式房屋長廊', hairVisual: '姨娘：當年如雲青絲只剩一小把，夾著絲絲白髮',
+        summary: '來臺灣後姨娘成了作者唯一的親人；在日式長廊看著垂垂老去、青絲漸落的姨娘，回憶昔日杭州背對背的仇視日子，慨嘆人世愛恨皆成過去。',
+        examPoint: '「臺灣日式長廊」呼應第六段「杭州長廊」；「渺茫不可知的方向」為「死亡」的婉曲修辭。',
+        fullText: '來臺灣以後，姨娘已成了我唯一的親人，我們住在一起有好幾年。在日式房屋的長廊裡，我看她坐在玻璃窗邊梳頭。她不時用拳頭捶著肩膀說：「手痠得很，真是老了。」老了，她也老了。當年如雲的青絲，如今也漸漸落去，只剩了一小把，且已夾有絲絲白髮。想起在杭州時，她和母親背對著背梳頭，彼此不交一語的仇視日子，轉眼都成過去。人世間，什麼是愛，什麼是恨呢？母親已去世多年，垂垂老去的姨娘，亦終歸走向同一個渺茫不可知的方向，她現在的光陰，比誰都寂寞啊。',
+        rubyMap: { '捶': 'ㄔㄨㄟˊ' },
+        keySentences: [
+          {
+            quote: '想起在杭州時，她和母親背對著背梳頭，彼此不交一語的仇視日子，轉眼都成過去。',
+            plain: '同樣是在長廊梳頭，當年杭州長廊是兩個女人背對背冷戰；如今在臺灣日式長廊，卻只剩我和老去的姨娘相依為命。',
+            rhetoric: '空間前後呼應＋今昔強烈對比。',
+            heart: '歲月是最溫柔也最無情的橡皮擦，曾經那麼濃烈的敵意，轉眼都成了雲煙。',
+            exam: '必考呼應：第六段杭州長廊（仇視冷戰）對照第十一段臺灣日式長廊（唯一親人相伴）。'
+          },
+          {
+            quote: '人世間，什麼是愛，什麼是恨呢？母親已去世多年，垂垂老去的姨娘，亦終歸走向同一個渺茫不可知的方向',
+            plain: '這世上到底什麼叫愛、什麼叫恨呢？媽媽已經走了，老去的姨娘最後也會走向同一個終點（死亡），如今的她比誰都孤單啊。',
+            rhetoric: '設問（懸問）＋婉曲（「渺茫不可知的方向」委婉指死亡）。',
+            heart: '在死亡與時間面前，生前爭得你死我活的愛與恨，顯得多麼微不足道。',
+            exam: '「渺茫不可知的方向」＝死亡的婉曲說法。'
+          }
+        ],
+        psychology: { mother: '已去世多年。', concubine: '年華老去、手痠寂寞，昔日繁華皆空，與琦君相依度日。', author: '把姨娘視為「唯一的親人」，徹底跳脫個人恩怨，生出人生哲思。' },
+        quickQuiz: { q: '「垂垂老去的姨娘，亦終歸走向同一個渺茫不可知的方向」委婉指什麼？', options: ['搬回杭州老家', '死亡（生命的終點）', '出國旅行'], ans: 1, explain: '答對囉！這是「婉曲」修辭，柔和含蓄地表達生命的終點。' }
+      },
+      {
+        num: 12, part: '合', islandKey: 'dongwu', title: '第12段｜「讓我替你梳個新式樣」與愀然一笑',
+        timePlace: '臺灣日式長廊', hairVisual: '欲梳新式樣而未梳（心結徹底化解）',
+        summary: '作者主動提出要替姨娘梳個新式樣，象徵心結徹底化解；姨娘愀然一笑婉拒，道盡美人遲暮的落寞與認命。',
+        examPoint: '主動替姨娘梳頭呼應第七段替母梳頭；「怔怔（ㄌㄥˋ）」與「愀然（ㄑㄧㄠˇ）」皆為必考字音。',
+        fullText: '我怔怔地望著她，想起她美麗的橫愛司髻，我說：「讓我來替你梳個新的式樣吧。」她愀然一笑說：「我還要那樣時髦幹什麼，那是你們年輕人的事了。」',
+        rubyMap: { '怔': 'ㄌㄥˋ', '愀': 'ㄑㄧㄠˇ' },
+        keySentences: [
+          {
+            quote: '我怔怔地望著她，想起她美麗的橫愛司髻，我說：「讓我來替你梳個新的式樣吧。」',
+            plain: '我出神地看著她，想起她年輕時漂亮的橫愛司髻，溫柔地對她說：「讓我來幫你梳個好看的新髮型吧！」',
+            rhetoric: '超感人前後呼應！',
+            heart: '兩個驚人轉變：第三段覺得橫愛司髻像「大蝙蝠」，現在真心稱它「美麗」；第七段只替媽媽梳頭，現在主動要替姨娘梳頭——心結已徹底化解！',
+            exam: '超級大重點！呼應第三段與第七段，象徵徹底的寬容與和解。'
+          },
+          {
+            quote: '她愀然一笑說：「我還要那樣時髦幹什麼，那是你們年輕人的事了。」',
+            plain: '姨娘露出帶著淡淡哀愁的微笑說：「我都這麼老了，還要時髦幹什麼？打扮是你們年輕人的事囉。」',
+            rhetoric: '神態與語言描寫（極簡卻餘韻無窮）。',
+            heart: '「愀然一笑」是笑裡藏著淒涼——當年最愛時髦的女子，如今連打扮的念頭都放下了。',
+            exam: '「愀然」讀作ㄑㄧㄠˇ ㄖㄢˊ，「怔怔」本課讀作ㄌㄥˋ ㄌㄥˋ，務必牢記！'
+          }
+        ],
+        psychology: { mother: '（已逝）', concubine: '美人遲暮、繁華落盡，對青春與時髦已完全死心認命。', author: '心中再無半分芥蒂，主動伸出雙手安慰孤單的姨娘，展現極致慈悲。' },
+        quickQuiz: { q: '第12段作者主動說「讓我來替你梳個新的式樣吧」，呼應前文哪一幕並象徵什麼？', options: ['呼應第7段替母親梳頭，象徵作者徹底放下怨懟、對姨娘懷抱寬容與關愛', '呼應第6段劉嫂梳頭，想證明手藝更好', '單純覺得姨娘頭髮太亂'], ans: 0, explain: '完全讀懂琦君最動人的巧思了！這是全篇最溫柔的和解瞬間。' }
+      },
+      {
+        num: 13, part: '合', islandKey: 'dongwu', title: '第13段｜人去樓空與千古無常一問',
+        timePlace: '十多年後・晚年追憶', hairVisual: '無髻（母親去遠、姨娘骨灰寄寺、我也老了）',
+        summary: '十多年過去作者也老了，母親去遠、姨娘骨灰寄存寂寞寺院；作者對世間愛憎貪痴已木然，最後發出「有什麼是永久、值得認真」的無常大問。',
+        examPoint: '篇末設問將格局從家庭恩怨昇華至「生命無常」哲思，勸人放下執著，並非消極厭世。',
+        fullText: '我能長久年輕嗎？她說這話，一轉眼又是十多年了，我也早已不年輕了。對於人世的愛、憎、貪、痴，已木然無動於衷。母親去我日遠，姨娘的骨灰也已寄存在寂寞的寺院中。這個世界，究竟有什麼是永久的，又有什麼是值得認真的呢？',
+        rubyMap: { '憎': 'ㄗㄥ' },
+        keySentences: [
+          {
+            quote: '對於人世的愛、憎、貪、痴，已木然無動於衷。母親去我日遠，姨娘的骨灰也已寄存在寂寞的寺院中。',
+            plain: '經歷這麼多生離死別，我對世間的愛恨執著都已經看淡平靜了；媽媽早已離開多年，姨娘也化作骨灰寄放在冷清的寺廟裡。',
+            rhetoric: '佛家哲思語彙（愛憎貪痴）＋意象收束（無髻、骨灰寄寺）。',
+            heart: '從當年爭寵鬧得沸沸揚揚，到最後一切歸於寂寞寺院的一壇骨灰，讀完令人無限唏噓。',
+            exam: '「愛憎貪痴」的「憎」念ㄗㄥ；「木然無動於衷」是看破無常後的豁達平靜。'
+          },
+          {
+            quote: '這個世界，究竟有什麼是永久的，又有什麼是值得認真的呢？',
+            plain: '這世界上，到底有什麼東西是永遠不變的？又有什麼恩怨是值得我們這麼死心眼去計較的呢？',
+            rhetoric: '設問（懸問兼含深沉哲思餘韻）。',
+            heart: '琦君沒有說教，只留下這個大問號，讓讀者把格局從一家恩怨昇華為全人類對生命無常的體悟。',
+            exam: '必考主旨金句！這不是消極厭世，而是看透無常後勸人「放下執著、寬容惜福」！'
+          }
+        ],
+        psychology: { mother: '去我日遠，留存溫柔記憶中。', concubine: '骨灰寄存在寂寞的寺院中。', author: '歷盡滄桑後徹底看淡世間愛恨，內心歸於澄明、寬厚與平靜。' },
+        quickQuiz: { q: '篇末「這個世界，究竟有什麼是永久的，又有什麼是值得認真的呢？」想傳達的人生體悟是？', options: ['人生沒有意義，乾脆什麼都不做', '青春與愛恨終將隨歲月消逝，體悟無常後更應放下執念、寬容待人', '大家應該多去寺廟參觀'], ans: 1, explain: '恭喜悟道！琦君的無常觀充滿溫暖與慈悲，教我們早點放下不必要的怨懟。' }
+      }
+    ];
+
+    /* =========================================================================
+       五、十三段全景解構總整理表（13列）
+       ========================================================================= */
+    const MATRIX_ROWS = [
+      { p: '第1段', tp: '童年・鄉下', mother: '青絲粗辮、螺絲尖髻、雙妹牌髮油。', concubine: '未出場。', author: '挨著母親聞髮油味，充滿童年安全感。' },
+      { p: '第2段', tp: '七月初七・鄉下', mother: '一年洗一次頭，烏油油柔髮如緞（五叔婆反襯）。', concubine: '未出場。', author: '覺得媽媽俏麗，幻想爸爸買水鑽髮夾當頭面。' },
+      { p: '第3段', tp: '父親返家・鄉下', mother: '收起翡翠耳環不戴也不給玩（無聲抗拒）。', concubine: '登場！蟬翼兩鬢＋橫愛司髻（像大蝙蝠）。', author: '對大蝙蝠感壓迫；天真誤以為母親捨不得戴。' },
+      { p: '第4段', tp: '搬到杭州大宅', mother: '三十歲硬梳老太太鮑魚頭，沉著臉說「哪兒配」。', concubine: '看母親梳鮑魚頭抿嘴兒笑（得意）。', author: '悄悄發問，感受到母親的委屈與父親皺眉。' },
+      { p: '第5段', tp: '杭州大宅', mother: '三花牌高高擱櫥背，冷說「聞了就泛胃」。', concubine: '月洗多次、羽毛扇扇乾、三花牌香風四溢。', author: '客觀看呆姨娘之美，深感父親偏心與母親吃醋。' },
+      { p: '第6段', tp: '杭州雕花長廊', mother: '緊繃繃鮑魚頭、像悶葫蘆閉目養神，背對背冷戰。', concubine: '劉嫂天天換鳳凰、羽扇、同心、燕尾髻。', author: '聽陳嫂私罵母親「老古董」氣哭卻不敢說。' },
+      { p: '第7段', tp: '杭州長廊', mother: '容顏憔悴對鏡出神，不再瞇縫眼兒笑。', concubine: '走廊另一端與父親傳出琅琅笑語聲。', author: '墊凳替母梳頭，悟「黃楊木梳理不清母愁」。' },
+      { p: '第8段', tp: '寒暑假返家', mother: '頭髮愈來愈少；見女兒回家仍展開笑容。', concubine: '未出場。', author: '捏在手心髮絲漸少感酸楚，珍惜母女相依。' },
+      { p: '第9段', tp: '深秋・上海宿舍', mother: '患風溼剪去稀疏短髮；親手織軟毛衣寄女兒。', concubine: '未出場。', author: '月夜披暖毛衣掉淚，嘆剪不去滿懷悲緒。' },
+      { p: '第10段', tp: '上海・父親逝後', mother: '白髮如銀；父逝後放下恨意與姨娘患難相依。', concubine: '灰布棉袍戴白花、脂粉不施、簡單香蕉卷。', author: '重大轉折！由怨恨轉為對姨娘「無限憐憫」。' },
+      { p: '第11段', tp: '臺灣日式長廊', mother: '已去世多年。', concubine: '成唯一親人；青絲剩一小把夾白髮、寂寞老去。', author: '憶杭州背對背冷戰皆成過去，嘆愛恨無常。' },
+      { p: '第12段', tp: '臺灣日式長廊', mother: '（已逝）', concubine: '對梳新式樣「愀然一笑」婉拒，美人遲暮。', author: '主動願替姨娘梳頭（呼應第7段），徹底和解。' },
+      { p: '第13段', tp: '十多年後・晚年', mother: '去我日遠。', concubine: '骨灰寄存在寂寞的寺院中（無髻）。', author: '自己也老了，對愛憎貪痴木然，悟透無常。' }
+    ];
+
+    /* =========================================================================
+       六、三階隨堂評量測驗（共15題）
+       ========================================================================= */
+    const QUIZ_STAGES = [
+      {
+        id: 's1', title: '第一關｜基礎暖身', desc: '字音字形、作者常識與基本情節（五題）',
+        questions: [
+          { q: '下列〈髻〉中字詞的讀音，哪一個完全正確？', options: ['「衝」她看一眼：ㄔㄨㄥ', '失去依「傍」：ㄆㄤˊ', '「愀」然一笑：ㄑㄧㄠˇ', '愛「憎」貪痴：ㄗㄥˋ'], ans: 2, explain: '答對了！正確讀音：「衝」ㄔㄨㄥˋ、「依傍」ㄅㄤˋ、「愛憎」ㄗㄥ、「愀然」ㄑㄧㄠˇ。' },
+          { q: '關於作者琦君的生平與著作，下列敘述何者「錯誤」？', options: ['本名潘希珍，浙江永嘉人，受詞學大師夏承燾薰陶', '〈髻〉選自散文集《紅紗燈》，屬懷舊抒情散文', '《橘子紅了》與《菁姐》是她最著名的散文集代表作', '她的散文風格以「溫柔敦厚、哀而不怨」著稱'], ans: 2, explain: '抓到段考最大陷阱了！《橘子紅了》和《菁姐》是「小說集」，不是散文集喔！' },
+          { q: '第2段中，鄉下女人為什麼平常日子不能洗頭，要等到每年七月初七才洗？', options: ['因為七月七水溫最剛好', '鄉下規矩怕平常洗頭髒水流到陰間，只有七月七才流向東海', '因為七月七才有賣雙妹牌髮油', '因為五叔婆規定大家一起洗'], ans: 1, explain: '沒錯！這段民俗細節也襯托母親守舊傳統的性格。' },
+          { q: '第10段中，父親去世後，母親與姨娘的關係發生了什麼變化？', options: ['兩人徹底決裂不相往來', '姨娘獨自回到鄉下廚房做飯', '兩人放下怨懟，反而成了患難相依的伴侶', '母親要求姨娘每天替她梳鮑魚頭'], ans: 2, explain: '答對了！父親過世抽離了爭寵根源，兩個女人在患難中互相扶持。' },
+          { q: '課文題目定為〈髻〉，除了實指盤在頭上的髮結，還諧音雙關什麼深意？', options: ['諧音「結」，象徵母親與姨娘之間的情感糾葛與心結', '諧音「計」，指兩人互相算計', '諧音「記」，指記住所有仇恨', '諧音「寄」，指寄放毛衣'], ans: 0, explain: '完全正確！「髻」諧音「結」，貫串「髮結 → 心結 → 解結 → 空結」！' }
+        ]
+      },
+      {
+        id: 's2', title: '第二關｜進階精熟', desc: '人物心理、對比映襯與修辭判讀（五題）',
+        questions: [
+          { q: '第3段「母親只把它收在抽屜裡從來不戴，也不讓我玩，我想大概是她捨不得戴吧。」展現了什麼效果？', options: ['證明母親真的很愛惜玉石', '透過童年天真視角的誤解，反而更反襯出母親內心的屈辱與抗拒', '說明翡翠耳環尺寸不合', '表現母親不喜歡女兒玩首飾'], ans: 1, explain: '讀懂雙重視角囉！小孩以為捨不得戴，大人一看就懂那是情敵送的禮物！' },
+          { q: '第4段母親才過三十歲卻硬梳「鮑魚頭」，第5段又說三花牌髮油「聞了就泛胃」，共同反映什麼心理？', options: ['天生喜歡老氣打扮且對香水過敏', '面對父親偏心姨娘，內心委屈嫉妒，以消極抗議維護自尊', '想省錢給女兒去上海讀書', '聽從張伯母的流行建議'], ans: 1, explain: '太準確了！無論是故意顯老還是嫌髮油反胃，都是母親無聲的吃醋與抗議。' },
+          { q: '第6段「我都氣哭了，可是不敢告訴母親。」為什麼小琦君聽見陳嫂偷罵母親卻不敢說？', options: ['怕被母親責罵偷聽大人說話', '怕陳嫂回來找麻煩', '體貼護母，不願母親知道被傭人輕視而更加傷心沒尊嚴', '因為自己也覺得母親像老古董'], ans: 2, explain: '好溫柔的理解！小小的琦君寧可自己氣哭也不願再刺痛母親脆弱的心。' },
+          { q: '第9段作者安排「深秋夜風冷」與「母親織的毛衣暖」對比，用意為何？', options: ['稱讚母親織毛衣技術很好', '以毛衣溫暖烘托母愛深厚，卻更反襯無法隨侍老母的愧疚與心寒', '說明上海宿舍沒有暖氣', '提醒讀者秋天要多穿衣服'], ans: 1, explain: '答對了！這就是「以暖襯悲」的細膩筆法！' },
+          { q: '第10段作者對姨娘從痛恨轉為「無限憐憫」，最核心的原因是什麼？', options: ['姨娘送了很多上海特產', '姨娘享盡二十年富貴寵愛，一旦失去父親依傍，空虛落寞比淡泊的母親更甚', '姨娘向作者哭訴自己生病了', '母親寫信命令作者原諒姨娘'], ans: 1, explain: '段考必考題滿分！由盛轉衰的巨大落差，讓長大後的琦君看見姨娘的悲哀。' }
+        ]
+      },
+      {
+        id: 's3', title: '第三關｜段考挑戰', desc: '主旨象徵、跨段呼應與閱讀理解（五題）',
+        questions: [
+          { q: '關於〈髻〉中的修辭運用，下列配對何者「完全正確」？', options: ['「一把小小黃楊木梳，再也理不清母親心中的愁緒」── 雙關', '「挽一個大大的橫愛司髻，像一隻大蝙蝠」── 誇飾', '「終歸走向同一個渺茫不可知的方向」── 倒反', '「她剪去了稀疏的短髮，又何嘗剪去滿懷的悲緒呢！」── 懸問'], ans: 0, explain: '超強！「像大蝙蝠」是譬喻，「渺茫不可知的方向」是婉曲，「又何嘗……呢！」是激問！' },
+          { q: '下列哪一組跨段情節「沒有」構成鮮明的前後呼應或對比？', options: ['第2段母親「瞇縫眼兒格外俏麗」對照第7段「不再是瞇縫眼兒的笑」', '第6段杭州長廊「背對背冷戰」對照第11段臺灣日式長廊「唯一親人相伴」', '第3段「大蝙蝠橫愛司髻」對照第12段「美麗的橫愛司髻」與願替她梳頭', '第1段母親「螺絲尖髻」對照第2段五叔婆「墨炭畫額角」'], ans: 3, explain: '判斷非常精準！其餘三組皆是琦君精心設計的經典跨段呼應！' },
+          { q: '第2段寫「五叔婆」與第7段寫「走廊另一端琅琅的笑語聲」，兩者手法的共通點是？', options: ['都運用了「映襯（反襯）」手法，強化主要形象或情感', '都運用了「借代」手法', '都在描寫鄉下的熱鬧生活', '都在批判父親的無情'], ans: 0, explain: '太厲害了！五叔婆以醜襯美，琅琅笑語以樂襯哀，都是超精彩的映襯！' },
+          { q: '第12段作者主動願替姨娘梳新式樣，姨娘卻「愀然一笑」婉拒。下列解讀何者最貼切？', options: ['姨娘嫌棄作者不會梳時髦髮型', '作者展現徹底寬容與關愛，姨娘則流露美人遲暮、繁華落盡後的淒涼認命', '兩人其實心裡還在暗自較勁', '作者只是隨口客套'], ans: 1, explain: '讀得非常深刻！一問一答把和解的溫柔與歲月催人老的無奈寫到極致。' },
+          { q: '綜合全文，篇末「這個世界，究竟有什麼是永久的，又有什麼是值得認真的呢？」呈現的境界是？', options: ['對人間徹底絕望、消極厭世的悲觀主義', '從家庭愛恨昇華至生命無常的哲思，體悟萬物皆非永久，因而放下執著、歸於寬容平靜', '後悔自己當初沒有留在杭州陪伴母親', '感嘆流行髮型變化太快'], ans: 1, explain: '恭喜過關！這就是〈髻〉最迷人的高度——哀而不怨，看透無常後的溫厚與澄明！' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       七、應用程式狀態管理
+       ========================================================================= */
+    const STORAGE_KEY = 'qijun_island_clean_v3';
+    const state = {
+      view: 'map',           // 'map' | 'catalog' | 'detail'
+      activeIslandKey: 'qihang',
+      activeParaNum: 1,
+      activeKeyIdx: 0,
+      exploredIslands: [],
+      learnedVocab: [],
+      readParas: [],
+      paraQuizAns: {},
+      quizAns: {},
+      vocabFilter: '全部',
+      chengmingTab: 'appreciation', // 'appreciation' | 'matrix' | 'quiz'
+      matrixFilter: 'all',          // 'all' | 'mother' | 'concubine' | 'author'
+      quizStage: 's1',
+      showWrongOnly: false,
+      studentName: '',
+      showRuby: true,
+      fontLarge: false,
+      theme: 'morning',
+      thread: 'none'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (Array.isArray(d.exploredIslands)) state.exploredIslands = d.exploredIslands;
+        if (Array.isArray(d.learnedVocab)) state.learnedVocab = d.learnedVocab;
+        if (Array.isArray(d.readParas)) state.readParas = d.readParas;
+        if (d.paraQuizAns) state.paraQuizAns = d.paraQuizAns;
+        if (d.quizAns) state.quizAns = d.quizAns;
+        if (typeof d.studentName === 'string') state.studentName = d.studentName;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          exploredIslands: state.exploredIslands,
+          learnedVocab: state.learnedVocab,
+          readParas: state.readParas,
+          paraQuizAns: state.paraQuizAns,
+          quizAns: state.quizAns,
+          studentName: state.studentName
+        }));
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMsg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('opacity-0'), 2400);
+    }
+
+    /* =========================================================================
+       八、統一導覽引擎：navigateToTarget(value)（解決快速跳轉核心）
+       ========================================================================= */
+    function getQuizStats() {
+      let answered = 0, correct = 0;
+      QUIZ_STAGES.forEach(st => {
+        st.questions.forEach((q, idx) => {
+          const v = state.quizAns[`${st.id}-${idx}`];
+          if (v !== undefined) { answered++; if (v === q.ans) correct++; }
+        });
+      });
+      return { answered, correct };
+    }
+
+    function switchMainView(viewName) {
+      state.view = viewName;
+      const mapSec = document.getElementById('mapSection');
+      const catSec = document.getElementById('catalogSection');
+      const detSec = document.getElementById('islandDetailSection');
+      const btnMap = document.getElementById('viewBtnMap');
+      const btnCat = document.getElementById('viewBtnCatalog');
+
+      if (mapSec) mapSec.classList.toggle('is-hidden', viewName !== 'map');
+      if (catSec) catSec.classList.toggle('is-hidden', viewName !== 'catalog');
+      if (detSec) detSec.classList.toggle('is-hidden', viewName !== 'detail');
+
+      if (btnMap) {
+        btnMap.classList.toggle('bg-[#3F635A]', viewName === 'map');
+        btnMap.classList.toggle('text-[#FCF9F2]', viewName === 'map');
+      }
+      if (btnCat) {
+        btnCat.classList.toggle('bg-[#3F635A]', viewName === 'catalog');
+        btnCat.classList.toggle('text-[#FCF9F2]', viewName === 'catalog');
+      }
+      if (viewName === 'map') renderMapAndStats();
+      if (viewName === 'catalog') renderCatalogGrid();
+    }
+
+    function navigateToTarget(value) {
+      if (!value) {
+        showToast('請先在快速跳轉選單選擇一座島嶼或段落');
+        return;
+      }
+      if (value.startsWith('island:')) {
+        const key = value.slice(7);
+        const isl = ISLANDS.find(i => i.key === key);
+        if (!isl) return;
+        state.activeIslandKey = key;
+        if (isl.paraRange && !isl.paraRange.includes(state.activeParaNum)) {
+          state.activeParaNum = isl.paraRange[0];
+          state.activeKeyIdx = 0;
+        }
+        switchMainView('detail');
+        renderIslandDetail();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`已登陸：第${isl.num}島・${isl.name}`);
+      } else if (value.startsWith('para:')) {
+        const pNum = parseInt(value.slice(5), 10);
+        const pObj = PARAGRAPHS.find(p => p.num === pNum);
+        if (!pObj) return;
+        state.activeIslandKey = pObj.islandKey;
+        state.activeParaNum = pNum;
+        state.activeKeyIdx = 0;
+        switchMainView('detail');
+        renderIslandDetail();
+
+        // 平滑捲動至課文全文框並閃爍柔和硃砂框提示
+        requestAnimationFrame(() => {
+          const textBox = document.getElementById('paraFullTextCard');
+          if (textBox) {
+            textBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            textBox.classList.remove('jump-highlight');
+            void textBox.offsetWidth;
+            textBox.classList.add('jump-highlight');
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+        showToast(`已跳轉至第 ${pNum} 段`);
+      }
+    }
+
+    /* =========================================================================
+       九、繪製地圖、右側名錄與十三段目錄
+       ========================================================================= */
+    function buildLandmarkSVG(type) {
+      switch (type) {
+        case 'lantern': return `<g transform="translate(0,-16)"><rect x="-22" y="2" width="44" height="5" rx="2" fill="#8D6E48"/><line x1="-15" y1="-16" x2="-15" y2="2" stroke="#6E473B" stroke-width="3"/><line x1="15" y1="-16" x2="15" y2="2" stroke="#6E473B" stroke-width="3"/><path d="M-28 -14 Q0 -34 28 -14 L22 -11 L-22 -11 Z" fill="#263B4A"/><ellipse cx="0" cy="-5" rx="7" ry="8.5" fill="#B64536"/></g>`;
+        case 'brush': return `<g transform="translate(0,-14)"><ellipse cx="-6" cy="4" rx="18" ry="8" fill="#263B4A"/><path d="M-20 -18 L18 6 L14 10 L-24 -14 Z" fill="#9E7340"/><rect x="6" y="-22" width="14" height="16" rx="2" fill="#FCF8EE" stroke="#B64536" stroke-width="1.5"/></g>`;
+        case 'scroll': return `<g transform="translate(0,-14)"><rect x="-24" y="-14" width="48" height="24" rx="3" fill="#FBF5E6" stroke="#C29653" stroke-width="2"/><rect x="-28" y="-16" width="6" height="28" rx="3" fill="#8C5E35"/><rect x="22" y="-16" width="6" height="28" rx="3" fill="#8C5E35"/><text x="0" y="3" text-anchor="middle" font-size="14" font-weight="900" fill="#263B4A" font-family="Noto Serif TC">字</text></g>`;
+        case 'hearth': return `<g transform="translate(0,-14)"><path d="M-22 6 L-22 -10 L18 -10 L18 6 Z" fill="#E8DCC3" stroke="#7A654A" stroke-width="1.5"/><path d="M-27 -8 L-2 -26 L23 -8 Z" fill="#3F635A"/><rect x="-7" y="-4" width="10" height="10" rx="1" fill="#8C5E35"/></g>`;
+        case 'corridor': return `<g transform="translate(0,-14)"><rect x="-28" y="2" width="56" height="5" rx="2" fill="#8D6E48"/><rect x="-22" y="-14" width="4" height="16" fill="#B64536"/><rect x="-2" y="-14" width="4" height="16" fill="#B64536"/><rect x="18" y="-14" width="4" height="16" fill="#B64536"/><path d="M-32 -13 Q0 -26 32 -13 L26 -9 L-26 -9 Z" fill="#263B4A"/></g>`;
+        case 'window': return `<g transform="translate(0,-14)"><circle cx="0" cy="-7" r="17" fill="#263B4A" stroke="#C29653" stroke-width="2.5"/><circle cx="4" cy="-11" r="7" fill="#F6E3B4"/><circle cx="7" cy="-12" r="6" fill="#263B4A"/></g>`;
+        case 'comb': return `<g transform="translate(0,-12)"><path d="M-24 2 Q0 -24 24 2 L24 8 L-24 8 Z" fill="#C29653" stroke="#7E5B26" stroke-width="1.6"/><circle cx="0" cy="-11" r="2.5" fill="#B64536"/></g>`;
+        case 'tower': return `<g transform="translate(0,-10)"><rect x="-15" y="-2" width="30" height="10" fill="#E9DFC9" stroke="#3F635A" stroke-width="1.5"/><path d="M-21 -2 L0 -12 L21 -2 Z" fill="#3F635A"/><rect x="-11" y="-17" width="22" height="9" fill="#F2E9D5" stroke="#3F635A" stroke-width="1.5"/><path d="M-17 -17 L0 -27 L17 -17 Z" fill="#263B4A"/><path d="M-11 -27 L0 -37 L11 -27 Z" fill="#B64536"/></g>`;
+        default: return '';
+      }
+    }
+
+    function renderMapAndStats() {
+      const layer = document.getElementById('hexIslandsLayer');
+      if (layer) {
+        const topPoly = '0,-50 74,-25 74,25 0,50 -74,25 -74,-25';
+        const wallLeft = '-74,25 0,50 0,74 -74,49';
+        const wallRight = '0,50 74,25 74,49 0,74';
+
+        layer.innerHTML = ISLANDS.map((isl, idx) => {
+          const done = state.exploredIslands.includes(isl.key);
+          const delay = `animation-delay:${(idx * 0.38).toFixed(2)}s`;
+          return `
+            <g class="island-group" data-jump="island:${isl.key}" transform="translate(${isl.x}, ${isl.y})" role="button" tabindex="0">
+              <ellipse class="water-ripple" cx="0" cy="48" rx="76" ry="30" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.45" style="${delay}" />
+              <ellipse cx="0" cy="52" rx="68" ry="26" fill="#1F363B" opacity="0.22" style="pointer-events:none" />
+              <g class="${isl.floatClass}" style="${delay}">
+                <g class="island-hover-lift">
+                  <polygon points="${wallLeft}" fill="url(#hexWallLeft)" stroke="#263C37" stroke-width="1" />
+                  <polygon points="${wallRight}" fill="url(#hexWallRight)" stroke="#1B2B28" stroke-width="1" />
+                  <polygon points="${topPoly}" fill="${done ? 'url(#hexTopDoneGrad)' : 'url(#hexTopGrad)'}" stroke="${done ? '#B64536' : '#C29653'}" stroke-width="${done ? '2.6' : '2'}" />
+                  ${buildLandmarkSVG(isl.landmark)}
+                  <g transform="translate(-44, -22)">
+                    <circle cx="0" cy="0" r="13" fill="#3F635A" stroke="#FCF9F2" stroke-width="2" />
+                    <text x="0" y="5" text-anchor="middle" fill="#FCF9F2" font-size="13" font-weight="900" font-family="Noto Serif TC">${isl.num}</text>
+                  </g>
+                  ${done ? `<g transform="translate(46, -24) rotate(8)"><rect x="-17" y="-11" width="34" height="22" rx="4" fill="#FCF9F2" stroke="#B64536" stroke-width="2"/><text x="0" y="4" text-anchor="middle" fill="#B64536" font-size="11" font-weight="900" font-family="Noto Serif TC">已閱</text></g>` : ''}
+                  <g transform="translate(0, 48)">
+                    <rect x="-66" y="-14" width="132" height="30" rx="15" fill="#263B4A" fill-opacity="0.93" stroke="#C29653" stroke-width="1.4" />
+                    <text x="0" y="6" text-anchor="middle" fill="#FCF9F2" font-size="14" font-weight="700" font-family="Noto Serif TC" letter-spacing="1">${isl.name}</text>
+                  </g>
+                  <text x="0" y="81" text-anchor="middle" fill="#23333A" font-size="11.5" font-weight="700" style="paint-order:stroke;stroke:rgba(252,249,242,0.88);stroke-width:3px;">${isl.subtitle}</text>
+                </g>
+              </g>
+            </g>`;
+        }).join('');
+      }
+
+      // 右側名錄
+      const sideList = document.getElementById('sidebarIslandList');
+      if (sideList) {
+        sideList.innerHTML = ISLANDS.map(isl => {
+          const done = state.exploredIslands.includes(isl.key);
+          return `
+            <button type="button" data-jump="island:${isl.key}"
+              class="cursor-pointer w-full text-left p-2.5 rounded-2xl border transition flex items-center justify-between gap-2
+              ${done ? 'bg-[#B64536]/10 border-[#B64536]/40' : 'bg-white/80 border-[#3F635A]/15 hover:border-[#3F635A]/50'} night-chip">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-serif-title font-black shrink-0 ${done ? 'bg-[#B64536] text-[#FCF9F2]' : 'bg-[#3F635A] text-[#FCF9F2]'}">${isl.num}</span>
+                <span class="min-w-0">
+                  <span class="block font-serif-title font-bold text-sm text-[#263B4A] night-light-text truncate">${isl.name}</span>
+                  <span class="block text-[11px] text-[#586569] night-sub-text truncate">${isl.subtitle}</span>
+                </span>
+              </span>
+              ${done ? '<span class="seal-stamp text-[10px] px-1.5 py-0.5 rounded shrink-0">已閱</span>' : '<span class="text-[11px] text-[#7C5A21] shrink-0">進入</span>'}
+            </button>`;
+        }).join('');
+      }
+
+      // 進度統計
+      const { answered, correct } = getQuizStats();
+      const sIsl = document.getElementById('statIslands');
+      const sVoc = document.getElementById('statVocab');
+      const sQuiz = document.getElementById('statQuiz');
+      const sBadge = document.getElementById('sidebarBadge');
+      if (sIsl) sIsl.textContent = `${state.exploredIslands.length}／8 島`;
+      if (sBadge) sBadge.textContent = `${state.exploredIslands.length}／8`;
+      if (sVoc) sVoc.textContent = `${state.learnedVocab.length}／20 詞`;
+      if (sQuiz) sQuiz.textContent = answered === 0 ? '尚未作答' : `${correct}／15 題`;
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalogGrid');
+      if (!grid) return;
+      const partColor = { '起': 'bg-[#3F635A] text-[#FCF9F2]', '承': 'bg-[#B64536] text-[#FCF9F2]', '轉': 'bg-[#C29653] text-[#FCF9F2]', '合': 'bg-[#263B4A] text-[#FCF9F2]' };
+      grid.innerHTML = PARAGRAPHS.map(p => {
+        const read = state.readParas.includes(p.num);
+        return `
+          <button type="button" data-jump="para:${p.num}"
+            class="cursor-pointer text-left paper-texture rounded-3xl p-5 border-2 transition hover:-translate-y-1 hover:shadow-xl ${read ? 'border-[#3F635A]/60' : 'border-[#C29653]/45'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${partColor[p.part]}">${p.part}・第${p.num}段</span>
+              ${read ? '<span class="seal-stamp text-[11px] px-2 py-0.5 rounded">已精讀</span>' : `<span class="text-xs font-bold text-[#8A6122]">${p.keySentences.length} 個重點句</span>`}
+            </div>
+            <h3 class="font-serif-title text-lg font-black text-[#263B4A] mb-1">${p.title}</h3>
+            <p class="text-xs font-bold text-[#3F635A] mb-2">${p.timePlace}</p>
+            <p class="text-sm text-[#4B595E] leading-relaxed mb-3">${p.summary}</p>
+            <div class="text-xs font-bold text-[#B64536] text-right">點擊直達本段全文 →</div>
+          </button>`;
+      }).join('');
+    }
+
+    /* =========================================================================
+       十、八座島嶼內容渲染
+       ========================================================================= */
+    function renderIslandDetail() {
+      const idx = ISLANDS.findIndex(i => i.key === state.activeIslandKey);
+      const isl = ISLANDS[idx] || ISLANDS[0];
+      const done = state.exploredIslands.includes(isl.key);
+
+      document.getElementById('detailBadge').textContent = isl.num;
+      document.getElementById('detailDifficulty').textContent = isl.difficulty;
+      document.getElementById('detailTitle').textContent = `第${isl.num}島｜${isl.name}（${isl.subtitle}）`;
+
+      const seal = document.getElementById('detailSeal');
+      const markBtn = document.getElementById('detailMarkDoneBtn');
+      if (seal) seal.classList.toggle('is-hidden', !done);
+      if (markBtn) {
+        markBtn.textContent = done ? '已蓋硃砂印（點擊收回）' : '蓋上硃砂印・完成本島';
+        markBtn.classList.toggle('bg-[#3F635A]', done);
+        markBtn.classList.toggle('bg-[#B64536]', !done);
+      }
+
+      const prevBtn = document.getElementById('prevIslandBtn');
+      const nextBtn = document.getElementById('nextIslandBtn');
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= ISLANDS.length - 1;
+
+      const body = document.getElementById('detailBody');
+      if (!body) return;
+
+      if (isl.key === 'qihang') body.innerHTML = renderQihang();
+      else if (isl.key === 'zuozhe') body.innerHTML = renderZuozhe();
+      else if (isl.key === 'zihai') body.innerHTML = renderZihai();
+      else if (isl.paraRange) body.innerHTML = renderReadingIsland(isl);
+      else if (isl.key === 'chengming') body.innerHTML = renderChengming();
+    }
+
+    function renderQihang() {
+      return `
+        <div class="rounded-2xl p-5 bg-gradient-to-r from-[#3F635A] to-[#2B4B43] text-[#FCF9F2] shadow-md">
+          <div class="text-xs font-bold text-[#F5D38E] mb-1">破題生活小劇場・從女生的髮型聊起</div>
+          <p class="font-serif-title text-lg font-bold leading-relaxed">
+            我們平常剪頭髮、換髮型，常常代表心情或階段的改變。琦君這篇〈髻〉，就是用「盤在頭上的髮結（髻）」，諧音雙關藏在母親與姨娘心底一輩子的「心結」！
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm card-body-text">
+          <div class="p-4 rounded-2xl bg-white border border-[#3F635A]/20">
+            <div class="text-xs font-bold text-[#3F635A] mb-1">出處與文體</div>
+            <div class="font-serif-title font-black text-base text-[#263B4A] mb-1">《紅紗燈》・懷舊抒情散文</div>
+            <p class="text-[#4B595E]">以日常小物「髮髻」為線索，串起跨越數十年的家族情感與女性命運。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-[#B64536]/25">
+            <div class="text-xs font-bold text-[#B64536] mb-1">髮結四階段演變</div>
+            <div class="font-serif-title font-black text-base text-[#263B4A] mb-1">有髻 → 爭髻 → 剪髮 → 無髻</div>
+            <p class="text-[#4B595E]">年輕時爭奇鬥豔的髮髻，終將隨歲月變成稀疏白髮，最後歸於寂寞寺院的骨灰。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-[#C29653]/35">
+            <div class="text-xs font-bold text-[#8A6122] mb-1">核心主旨</div>
+            <div class="font-serif-title font-black text-base text-[#263B4A] mb-1">看破無常・寬容豁達</div>
+            <p class="text-[#4B595E]">從童年的怨懟敵視，到晚年的相依和解，悟出一切世間恩怨皆如過眼雲煙。</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-4 bg-[#FDF1EE] border-2 border-[#B64536]/45 text-sm">
+          <strong class="text-[#B64536]">段考溫馨防雷提醒：</strong>《橘子紅了》是琦君的<strong>長篇小說</strong>，〈髻〉則是<strong>懷舊抒情散文</strong>（選自《紅紗燈》），選擇題超愛把這兩者混在一起考，千萬不要搞混喔！
+        </div>
+
+        <div class="rounded-2xl p-5 bg-[#FFFDF8] border border-[#C29653]/50">
+          <h3 class="font-serif-title font-black text-base text-[#263B4A] mb-3">十三段「起・承・轉・合」直達入口</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <button type="button" data-jump="para:1" class="cursor-pointer text-left p-3.5 rounded-2xl bg-[#EEF4F1] border-t-4 border-[#3F635A] hover:shadow transition">
+              <div class="font-serif-title font-black text-[#294E44]">起（第1～3段）</div>
+              <p class="text-xs text-[#3D4B4F] mt-1">鄉下七夕洗頭、五叔婆反襯、姨娘大蝙蝠橫愛司髻登場。</p>
+            </button>
+            <button type="button" data-jump="para:4" class="cursor-pointer text-left p-3.5 rounded-2xl bg-[#FDF1EE] border-t-4 border-[#B64536] hover:shadow transition">
+              <div class="font-serif-title font-black text-[#B64536]">承（第4～6段）</div>
+              <p class="text-xs text-[#3D4B4F] mt-1">杭州鮑魚頭、三花牌髮油、劉嫂陳嫂與長廊背對背冷戰。</p>
+            </button>
+            <button type="button" data-jump="para:7" class="cursor-pointer text-left p-3.5 rounded-2xl bg-[#FBF4E3] border-t-4 border-[#C29653] hover:shadow transition">
+              <div class="font-serif-title font-black text-[#8A6122]">轉（第7～10段）</div>
+              <p class="text-xs text-[#3D4B4F] mt-1">黃楊木梳理不清愁、上海剪短髮毛衣、父逝後化恨為憐。</p>
+            </button>
+            <button type="button" data-jump="para:11" class="cursor-pointer text-left p-3.5 rounded-2xl bg-[#EAEFF3] border-t-4 border-[#263B4A] hover:shadow transition">
+              <div class="font-serif-title font-black text-[#263B4A]">合（第11～13段）</div>
+              <p class="text-xs text-[#3D4B4F] mt-1">臺灣日式長廊相伴、願替姨娘梳頭、看破愛憎貪痴。</p>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderZuozhe() {
+      return `
+        <div class="rounded-2xl p-5 bg-white border border-[#3F635A]/25 flex flex-col sm:flex-row gap-4 items-start">
+          <div class="w-16 h-16 rounded-2xl bg-[#263B4A] text-[#F5E6C8] font-serif-title font-black text-2xl flex items-center justify-center shrink-0">琦君</div>
+          <div class="space-y-1.5 text-sm card-body-text">
+            <h3 class="font-serif-title text-lg font-black text-[#263B4A]">本名潘希珍・浙江永嘉人・臺灣懷舊散文大家</h3>
+            <p><strong>生平時間軸：</strong>浙江永嘉鄉下童年 → 杭州之江大學求學（受詞學大師<span class="mark-gold">夏承燾</span>薰陶，取「希世之珍琦」賜字「琦君」） → 渡海來臺任職司法界與大學教職 → 成為享譽文壇的散文大家。</p>
+            <p><strong>寫作特色：</strong><span class="mark-jade">溫柔敦厚、哀而不傷</span>。善用生活小物（髮髻、桂花雨、紅紗燈）寄託深情，寫盡舊時代家庭悲歡卻從不尖酸苛責。</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white border-2 border-[#B64536]/50">
+          <h3 class="font-serif-title font-black text-base text-[#B64536] mb-3">國學常識必考辨析：散文集 vs. 小說集</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <div class="p-4 rounded-xl bg-[#EEF4F1] border border-[#3F635A]/30">
+              <div class="font-serif-title font-black text-[#294E44] mb-1.5">散文集代表作</div>
+              <ul class="space-y-1">
+                <li>• <strong>《紅紗燈》</strong>（本課〈髻〉出處！）</li>
+                <li>• <strong>《煙愁》</strong></li>
+                <li>• <strong>《三更有夢書當枕》</strong></li>
+                <li>• <strong>《桂花雨》</strong></li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FDF1EE] border-2 border-[#B64536]/45">
+              <div class="font-serif-title font-black text-[#953629] mb-1.5">小說集代表作（段考常考陷阱！）</div>
+              <ul class="space-y-1">
+                <li>• <strong>《橘子紅了》</strong>（長篇小說）</li>
+                <li>• <strong>《菁姐》</strong>（短篇小說集）</li>
+              </ul>
+              <p class="text-xs font-bold text-[#B64536] mt-2">記憶口訣：「橘子」跟「菁姐」在演「小說」連續劇！</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderZihai() {
+      const list = state.vocabFilter === '全部' ? VOCAB_CARDS : VOCAB_CARDS.filter(v => v.level === state.vocabFilter);
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#EFE7D6] p-3.5 rounded-2xl border border-[#C29653]/40">
+          <div class="flex flex-wrap gap-1.5">
+            ${['全部', '基礎', '易錯', '必考'].map(lv => `
+              <button type="button" data-vocab-filter="${lv}"
+                class="cursor-pointer px-3 py-1 rounded-full text-xs font-bold transition ${state.vocabFilter === lv ? 'bg-[#263B4A] text-[#FCF9F2]' : 'bg-white text-[#263B4A] border border-[#3F635A]/25'}">
+                ${lv}${lv === '全部' ? '（20詞）' : ''}
+              </button>
+            `).join('')}
+          </div>
+          <div class="text-xs font-bold text-[#3F635A]">已學會：${state.learnedVocab.length}／20 詞（點擊卡片翻面）</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          ${list.map(v => {
+            const learned = state.learnedVocab.includes(v.id);
+            const badgeCls = v.level === '必考' ? 'bg-[#B64536] text-[#FCF9F2]' : v.level === '易錯' ? 'bg-[#C29653] text-[#FCF9F2]' : 'bg-[#3F635A]/15 text-[#294E44]';
+            return `
+              <div class="flip-card" data-flip-card="true">
+                <div class="flip-card-inner">
+                  <div class="flip-front paper-texture border-2 ${learned ? 'border-[#3F635A]' : 'border-[#C29653]/50'} p-4 flex flex-col items-center justify-center text-center shadow-sm">
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${v.level}</span>
+                    <span class="absolute top-2.5 right-2.5 text-[11px] font-bold ${learned ? 'text-[#3F635A]' : 'text-[#7A8487]'}">${learned ? '✓ 已學會' : '點我翻面'}</span>
+                    <div class="font-serif-title text-3xl font-black text-[#263B4A] tracking-wider mt-2">${v.word}</div>
+                    <div class="text-xs text-[#586569] mt-2">${v.radical}</div>
+                  </div>
+                  <div class="flip-back bg-[#263B4A] text-[#FCF9F2] border-2 border-[#C29653] p-3.5 flex flex-col justify-between shadow-md">
+                    <div class="space-y-1">
+                      <div class="flex items-baseline justify-between border-b border-white/15 pb-1">
+                        <span class="font-serif-title font-bold text-base">${v.word}（${v.radical}）</span>
+                        <span class="text-base font-black text-[#F5D38E]">${v.zy}</span>
+                      </div>
+                      <p class="text-xs text-[#E7EEF0] leading-snug"><strong>詞義：</strong>${v.meaning}</p>
+                      <p class="text-[11px] text-[#F6DFB0] leading-snug"><strong>課文例句：</strong>${v.example}</p>
+                      <p class="text-[11px] text-[#C8DCE0] leading-snug"><strong>形近比較：</strong>${v.compare}</p>
+                    </div>
+                    <button type="button" data-toggle-vocab="${v.id}"
+                      class="cursor-pointer mt-1.5 w-full py-1.5 rounded-lg text-xs font-bold transition ${learned ? 'bg-[#3F635A] text-[#FCF9F2]' : 'bg-[#FCF9F2]/15 hover:bg-[#FCF9F2]/25 text-[#F5D38E]'}">
+                      ${learned ? '✓ 已標記學會（點擊取消）' : '標記已學會'}
+                    </button>
+                  </div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function formatInteractiveText(p) {
+      let html = p.fullText;
+      p.keySentences.forEach((ks, idx) => {
+        const activeCls = state.activeKeyIdx === idx ? 'active-key' : '';
+        const wrapped = `<span class="key-sentence ${activeCls}" data-key-idx="${idx}"><span class="key-badge">重點${idx + 1}</span>${ks.quote}</span>`;
+        html = html.replace(ks.quote, wrapped);
+      });
+      if (p.rubyMap) {
+        Object.entries(p.rubyMap).forEach(([ch, zy]) => {
+          const safeRegex = new RegExp(`(?![^<]*>)${ch}`);
+          html = html.replace(safeRegex, `<ruby>${ch}<rt>${zy}</rt></ruby>`);
+        });
+      }
+      return html;
+    }
+
+    function renderReadingIsland(isl) {
+      const p = PARAGRAPHS.find(item => item.num === state.activeParaNum) || PARAGRAPHS[isl.paraRange[0] - 1];
+      if (state.activeKeyIdx >= p.keySentences.length) state.activeKeyIdx = 0;
+      const activeKS = p.keySentences[state.activeKeyIdx];
+      const pqAns = state.paraQuizAns[p.num];
+      const pqDone = pqAns !== undefined;
+      const optLabels = ['甲', '乙', '丙'];
+
+      return `
+        <!-- 本島段落快速切換標籤頁＋上下段導覽 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#EFE7D6] p-3 rounded-2xl border border-[#C29653]/40">
+          <div class="flex flex-wrap gap-1.5">
+            ${isl.paraRange.map(num => `
+              <button type="button" data-jump="para:${num}"
+                class="cursor-pointer px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition ${p.num === num ? 'bg-[#B64536] text-[#FCF9F2] shadow' : 'bg-white text-[#263B4A] hover:bg-[#FAF5EA]'}">
+                ${state.readParas.includes(num) ? '✓ ' : ''}第${num}段
+              </button>
+            `).join('')}
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-jump="para:${Math.max(1, p.num - 1)}" ${p.num === 1 ? 'disabled' : ''}
+              class="cursor-pointer px-3 py-1.5 rounded-xl bg-white border border-[#3F635A]/25 text-xs font-bold text-[#263B4A] disabled:opacity-40">← 上一段</button>
+            <button type="button" data-jump="para:${Math.min(13, p.num + 1)}" ${p.num === 13 ? 'disabled' : ''}
+              class="cursor-pointer px-3 py-1.5 rounded-xl bg-white border border-[#3F635A]/25 text-xs font-bold text-[#263B4A] disabled:opacity-40">下一段 →</button>
+          </div>
+        </div>
+
+        <!-- 課文原文互動區 -->
+        <div id="paraFullTextCard" class="rounded-3xl p-5 sm:p-6 bg-[#FFFDF8] border-2 border-[#C29653]/55 shadow-sm transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#C29653]/30">
+            <div>
+              <h3 class="font-serif-title text-lg sm:text-xl font-black text-[#263B4A]">${p.title}</h3>
+              <p class="text-xs font-bold text-[#B64536] mt-0.5">點擊課文中畫硃砂波浪底線的〔重點句〕，下方即時展開五大層次解析</p>
+            </div>
+            <button type="button" id="toggleRubyBtn"
+              class="cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold transition ${state.showRuby ? 'bg-[#3F635A] text-[#FCF9F2]' : 'bg-[#E8DFCE] text-[#263B4A]'}">
+              ${state.showRuby ? '隱藏難字注音' : '顯示難字注音'}
+            </button>
+          </div>
+          <p class="reading-text font-serif-title text-base sm:text-lg leading-[2.3] text-[#222D33] tracking-wide indent-8">
+            ${formatInteractiveText(p)}
+          </p>
+        </div>
+
+        <!-- 重點句深度解析卡片（五大層次） -->
+        <div id="keySentenceCard" class="rounded-2xl p-4 sm:p-5 bg-white border-2 border-[#B64536]/45 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-serif-title font-black text-base text-[#B64536]">重點句深度解析（五大層次）</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.keySentences.map((_, i) => `
+                <button type="button" data-key-idx="${i}"
+                  class="cursor-pointer px-3 py-1 rounded-full text-xs font-bold transition ${state.activeKeyIdx === i ? 'bg-[#B64536] text-[#FCF9F2]' : 'bg-[#FDF1EE] text-[#953629] hover:bg-[#F8DED8]'}">
+                  重點${i + 1}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FDF5F3] border-l-4 border-[#B64536] font-serif-title font-bold text-sm sm:text-base text-[#263B4A]">
+            一、原文重點句：「${activeKS.quote}」
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm card-body-text">
+            <div class="p-3.5 rounded-xl bg-[#FFF9EB] border border-[#C29653]/40"><div class="text-xs font-bold text-[#8A6122] mb-1">二、白話秒懂</div><p>${activeKS.plain}</p></div>
+            <div class="p-3.5 rounded-xl bg-[#EEF4F1] border border-[#3F635A]/30"><div class="text-xs font-bold text-[#294E44] mb-1">三、修辭與寫作手法</div><p>${activeKS.rhetoric}</p></div>
+            <div class="p-3.5 rounded-xl bg-[#F4F0F7] border border-[#263B4A]/20"><div class="text-xs font-bold text-[#263B4A] mb-1">四、字裡行間的心事</div><p>${activeKS.heart}</p></div>
+            <div class="p-3.5 rounded-xl bg-[#FDF1EE] border border-[#B64536]/30"><div class="text-xs font-bold text-[#B64536] mb-1">五、段考必考眉角</div><p class="font-medium">${activeKS.exam}</p></div>
+          </div>
+        </div>
+
+        <!-- 四層循序拆解區 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm card-body-text">
+          <div class="p-4 rounded-2xl bg-[#EEF4F1] border border-[#3F635A]/30">
+            <div class="font-serif-title font-black text-[#294E44] mb-1">① 一句話秒懂段旨</div>
+            <p class="font-bold text-[#263B4A]">${p.summary}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FBF6EA] border border-[#C29653]/45">
+            <div class="font-serif-title font-black text-[#8A6122] mb-1">② 髮式與視覺意象</div>
+            <p><strong>${p.timePlace}：</strong>${p.hairVisual}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-[#3F635A]/20">
+            <div class="font-serif-title font-black text-[#263B4A] mb-1.5">③ 人物心理放大鏡</div>
+            <ul class="space-y-1 text-xs sm:text-sm">
+              <li><strong>母親：</strong>${p.psychology.mother}</li>
+              <li><strong>姨娘：</strong>${p.psychology.concubine}</li>
+              <li><strong>小琦君：</strong>${p.psychology.author}</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FDF1EE] border border-[#B64536]/30">
+            <div class="font-serif-title font-black text-[#B64536] mb-1">④ 本段段考重點</div>
+            <p class="font-medium">${p.examPoint}</p>
+          </div>
+        </div>
+
+        <!-- 本段隨堂快問快答 -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-white border border-[#3F635A]/30">
+          <div class="font-serif-title font-black text-sm text-[#3F635A] mb-2">本段隨堂快問快答</div>
+          <p class="font-bold text-sm sm:text-base text-[#263B4A] mb-3">${p.quickQuiz.q}</p>
+          <div class="space-y-2">
+            ${p.quickQuiz.options.map((opt, idx) => {
+              let cls = 'bg-[#FAF7F0] border-[#3F635A]/20 hover:bg-[#EFE7D6]';
+              if (pqDone) {
+                if (idx === p.quickQuiz.ans) cls = 'bg-[#E3F2EC] border-[#2E7D63] text-[#1D5240] font-bold';
+                else if (idx === pqAns) cls = 'bg-[#FCEAE7] border-[#B64536] text-[#8F2F21]';
+                else cls = 'bg-[#F6F3EC] border-transparent opacity-70';
+              }
+              return `
+                <button type="button" data-para-quiz="${p.num}" data-opt-idx="${idx}"
+                  class="cursor-pointer w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-sm transition flex gap-2 ${cls}">
+                  <span class="font-serif-title font-black">（${optLabels[idx]}）</span>
+                  <span>${opt}</span>
+                </button>`;
+            }).join('')}
+          </div>
+          ${pqDone ? `<div class="mt-3 p-3 rounded-xl text-sm ${pqAns === p.quickQuiz.ans ? 'bg-[#E9F5F0] text-[#21473B]' : 'bg-[#FDF1EE] text-[#6D2A1F]'}"><strong>${pqAns === p.quickQuiz.ans ? '答對囉：' : '看解析就懂：'}</strong>${p.quickQuiz.explain}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderChengming() {
+      const t = state.chengmingTab;
+      return `
+        <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#E8DFCE] border border-[#C29653]/40">
+          <button type="button" data-cm-tab="appreciation" class="cursor-pointer py-2.5 px-2 rounded-xl font-serif-title font-black text-xs sm:text-sm transition ${t === 'appreciation' ? 'bg-[#3F635A] text-[#FCF9F2] shadow' : 'text-[#263B4A] hover:bg-white/50'}">課文深度賞析</button>
+          <button type="button" data-cm-tab="matrix" class="cursor-pointer py-2.5 px-2 rounded-xl font-serif-title font-black text-xs sm:text-sm transition ${t === 'matrix' ? 'bg-[#263B4A] text-[#FCF9F2] shadow' : 'text-[#263B4A] hover:bg-white/50'}">十三段全景解構</button>
+          <button type="button" data-cm-tab="quiz" class="cursor-pointer py-2.5 px-2 rounded-xl font-serif-title font-black text-xs sm:text-sm transition ${t === 'quiz' ? 'bg-[#B64536] text-[#FCF9F2] shadow' : 'text-[#263B4A] hover:bg-white/50'}">三階隨堂評量</button>
+        </div>
+        ${t === 'appreciation' ? renderCmAppreciation() : t === 'matrix' ? renderCmMatrix() : renderCmQuiz()}
+      `;
+    }
+
+    function renderCmAppreciation() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm card-body-text">
+          <div class="p-5 rounded-2xl bg-white border border-[#B64536]/35">
+            <h3 class="font-serif-title font-black text-base text-[#B64536] mb-2">一、以髮寫人（意象線索）</h3>
+            <p>全文以「髻」為中心線索，從螺絲尖髻、橫愛司髻、鮑魚頭、花式四髻，到剪短髮、香蕉卷，最後歸於無髻，精準映照母親與姨娘的青春盛衰與地位起落。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-[#3F635A]/35">
+            <h3 class="font-serif-title font-black text-base text-[#294E44] mb-2">二、對比映襯（雙線結構）</h3>
+            <p>母親（一年一洗、雙妹牌、鮑魚頭、父親皺眉）對比姨娘（月洗多次、三花牌、花式四髻、父親含笑）；外加五叔婆反襯、杭州與臺灣長廊今昔對比，層次極為鮮明。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-[#C29653]/45">
+            <h3 class="font-serif-title font-black text-base text-[#8A6122] mb-2">三、敘事視角（童年天真 → 成年豁達）</h3>
+            <p>前段用小孩天真視角（「大概捨不得戴吧」）反襯大人的苦；後段轉為成年洞悉，理解姨娘失去依傍的空虛，自然將格局推向生命無常的哲思。</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-[#263B4A]/35">
+            <h3 class="font-serif-title font-black text-base text-[#263B4A] mb-2">四、溫柔敦厚的女性書寫</h3>
+            <p>沒有咒罵父親，也沒有醜化姨娘，而是以極大的同理心看見舊時代女性在婚姻中的身不由己，寫出「哀而不怨」的至情美學。</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCmMatrix() {
+      const f = state.matrixFilter;
+      const showM = f === 'all' || f === 'mother';
+      const showC = f === 'all' || f === 'concubine';
+      const showA = f === 'all' || f === 'author';
+      return `
+        <div class="rounded-2xl p-4 sm:p-5 bg-white border border-[#3F635A]/25 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif-title font-black text-base text-[#263B4A]">十三段全景解構總整理</h3>
+            <div class="flex flex-wrap gap-1.5">
+              ${[['all','顯示全部'],['mother','聚焦母親'],['concubine','聚焦姨娘'],['author','聚焦「我」的視角']].map(([k, lb]) => `
+                <button type="button" data-matrix-filter="${k}" class="cursor-pointer px-3 py-1 rounded-full text-xs font-bold transition ${f === k ? 'bg-[#3F635A] text-[#FCF9F2]' : 'bg-[#EFE7D6] text-[#263B4A]'}">${lb}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[540px]">
+              <thead>
+                <tr class="bg-[#263B4A] text-[#FCF9F2]">
+                  <th class="p-2.5 text-left w-28">段落時空</th>
+                  ${showM ? '<th class="p-2.5 text-left">母親髮式與心境</th>' : ''}
+                  ${showC ? '<th class="p-2.5 text-left">姨娘髮式與心境</th>' : ''}
+                  ${showA ? '<th class="p-2.5 text-left">「我」的態度轉變</th>' : ''}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#3F635A]/15">
+                ${MATRIX_ROWS.map((r, i) => `
+                  <tr class="${i % 2 === 0 ? 'bg-[#FAF6EC]' : 'bg-white'} align-top">
+                    <td class="p-2.5"><button type="button" data-jump="para:${i + 1}" class="cursor-pointer font-serif-title font-bold text-[#B64536] hover:underline">${r.p}</button><div class="text-[11px] text-[#586569]">${r.tp}</div></td>
+                    ${showM ? `<td class="p-2.5 leading-relaxed">${r.mother}</td>` : ''}
+                    ${showC ? `<td class="p-2.5 leading-relaxed">${r.concubine}</td>` : ''}
+                    ${showA ? `<td class="p-2.5 leading-relaxed font-medium text-[#294E44]">${r.author}</td>` : ''}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCmQuiz() {
+      const { answered, correct } = getQuizStats();
+      const stage = QUIZ_STAGES.find(s => s.id === state.quizStage) || QUIZ_STAGES[0];
+      const optLabels = ['甲', '乙', '丙', '丁'];
+      let rank = '青絲初探';
+      if (correct >= 14) rank = '澄明宗師';
+      else if (correct >= 10) rank = '銀絲明心';
+
+      let list = stage.questions.map((q, idx) => ({ q, idx, stId: stage.id, stTitle: stage.title }));
+      if (state.showWrongOnly) {
+        list = [];
+        QUIZ_STAGES.forEach(st => {
+          st.questions.forEach((q, idx) => {
+            const v = state.quizAns[`${st.id}-${idx}`];
+            if (v !== undefined && v !== q.ans) list.push({ q, idx, stId: st.id, stTitle: st.title });
+          });
+        });
+      }
+
+      return `
+        <div class="rounded-2xl p-4 bg-[#FBF5E8] border border-[#C29653]/50 flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <div class="text-xs font-bold text-[#8A6122]">三階隨堂評量（共十五題）</div>
+            <div class="font-serif-title text-lg font-black text-[#263B4A]">已作答 ${answered} 題・答對 <span class="text-[#B64536]">${correct}</span> 題</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="toggleWrongBtn" class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.showWrongOnly ? 'bg-[#B64536] text-[#FCF9F2]' : 'bg-white border border-[#3F635A]/25 text-[#263B4A]'}">
+              ${state.showWrongOnly ? '返回關卡作答' : '查看錯題回顧'}
+            </button>
+            <button type="button" id="resetQuizBtn" class="cursor-pointer px-3 py-1.5 rounded-xl bg-white hover:bg-[#F5E9D6] border border-[#B64536]/35 text-[#B64536] text-xs font-bold">
+              重新挑戰
+            </button>
+          </div>
+        </div>
+
+        ${!state.showWrongOnly ? `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${QUIZ_STAGES.map(st => {
+              let c = 0;
+              st.questions.forEach((q, i) => { if (state.quizAns[`${st.id}-${i}`] === q.ans) c++; });
+              const act = st.id === state.quizStage;
+              return `
+                <button type="button" data-quiz-stage="${st.id}" class="cursor-pointer text-left p-3.5 rounded-2xl border-2 transition ${act ? 'bg-[#3F635A] text-[#FCF9F2] border-[#26483F] shadow' : 'bg-white text-[#263B4A] border-[#3F635A]/20'}">
+                  <div class="flex items-center justify-between"><span class="font-serif-title font-black text-sm">${st.title}</span><span class="text-xs px-2 py-0.5 rounded-full ${act ? 'bg-white/20' : 'bg-[#3F635A]/12 text-[#3F635A]'}">${c}／5</span></div>
+                  <div class="text-xs mt-1 ${act ? 'text-[#DCE9E4]' : 'text-[#586569]'}">${st.desc}</div>
+                </button>`;
+            }).join('')}
+          </div>
+        ` : ''}
+
+        <div class="space-y-4">
+          ${list.length === 0 ? `<div class="p-6 text-center rounded-2xl bg-white border border-[#3F635A]/20 text-sm font-bold text-[#3F635A]">目前沒有答錯的題目喔！</div>` : list.map(({ q, idx, stId, stTitle }) => {
+            const chosen = state.quizAns[`${stId}-${idx}`];
+            const isAns = chosen !== undefined;
+            const isOk = chosen === q.ans;
+            return `
+              <div class="rounded-2xl p-4 sm:p-5 bg-white border border-[#3F635A]/22 shadow-sm">
+                <div class="flex items-start gap-2.5 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#263B4A] text-[#FCF9F2] font-serif-title font-bold text-xs shrink-0">${state.showWrongOnly ? stTitle + '・' : ''}第${idx + 1}題</span>
+                  <p class="font-bold text-sm sm:text-base text-[#263B4A] leading-relaxed">${q.q}</p>
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                  ${q.options.map((opt, oIdx) => {
+                    let cls = 'bg-[#FAF7F0] border-[#3F635A]/20 hover:bg-[#EFE7D6] text-[#253036]';
+                    if (isAns) {
+                      if (oIdx === q.ans) cls = 'bg-[#E3F2EC] border-[#2E7D63] text-[#1D5240] font-bold';
+                      else if (oIdx === chosen) cls = 'bg-[#FCEAE7] border-[#B64536] text-[#8F2F21]';
+                      else cls = 'bg-[#F6F3EC] border-transparent text-[#7D8587] opacity-75';
+                    }
+                    return `<button type="button" data-quiz-st="${stId}" data-quiz-idx="${idx}" data-quiz-opt="${oIdx}" class="cursor-pointer w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-sm transition flex items-start gap-2 ${cls}"><span class="font-serif-title font-black shrink-0">（${optLabels[oIdx]}）</span><span>${opt}</span></button>`;
+                  }).join('')}
+                </div>
+                ${isAns ? `<div class="mt-3 p-3.5 rounded-xl text-sm ${isOk ? 'bg-[#E9F5F0] text-[#21473B]' : 'bg-[#FDF1EE] text-[#6D2A1F]'}"><strong>${isOk ? '答對囉：' : '看解析就懂：'}</strong>${q.explain}</div>` : ''}
+              </div>`;
+          }).join('')}
+        </div>
+
+        <!-- 水墨硃砂印章結業證書（可輸入學生姓名即時印上） -->
+        <div class="rounded-3xl p-6 bg-gradient-to-br from-[#FFFDF7] via-[#F7EEDB] to-[#EFE1C2] border-2 border-[#B64536]/60 shadow-lg text-center space-y-3">
+          <div class="inline-block seal-stamp px-4 py-1 rounded-lg text-sm">琦君島水墨硃砂結業證書</div>
+          <div class="flex flex-wrap justify-center items-center gap-2 text-sm">
+            <label for="certNameInput" class="font-bold text-[#263B4A]">學生姓名：</label>
+            <input id="certNameInput" type="text" value="${state.studentName}" placeholder="輸入你的名字印上證書"
+              class="px-3 py-1.5 rounded-xl border border-[#C29653] bg-white text-[#263B4A] font-bold text-sm outline-none" />
+          </div>
+          <h3 class="font-serif-title text-2xl font-black text-[#263B4A]">
+            茲證明 <span id="certNameDisplay" class="text-[#B64536] underline decoration-[#C29653]">${state.studentName || '琦君島小旅人'}</span> 同學
+          </h3>
+          <p class="text-sm font-bold text-[#3F635A]">完成〈髻〉十三段精讀與三階評量・獲頒雅號：【${rank}】（答對 ${correct}／15 題）</p>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       十一、音樂介面雙向同步與統一事件綁定（DOMContentLoaded）
+       ========================================================================= */
+    function syncMusicUI() {
+      const playing = musicEngine.isPlaying;
+      const text = playing ? '暫停古樂' : '開啟古樂';
+      const hLbl = document.getElementById('headerMusicLabel');
+      const fLbl = document.getElementById('floatMusicLabel');
+      const hWav = document.getElementById('headerMusicWave');
+      const fWav = document.getElementById('floatMusicWave');
+      const fMode = document.getElementById('floatMusicMode');
+      if (hLbl) hLbl.textContent = text;
+      if (fLbl) fLbl.textContent = text;
+      if (hWav) hWav.classList.toggle('paused-wave', !playing);
+      if (fWav) fWav.classList.toggle('paused-wave', !playing);
+      if (fMode) {
+        fMode.textContent = musicEngine.mode === 'solo' ? '曲風：平湖秋月（古箏獨奏）' : '曲風：空谷幽蘭（箏簫合鳴）';
+      }
+    }
+
+    function setThread(mode) {
+      state.thread = mode;
+      const descMap = {
+        none: '點選任一座六角浮島開始登島學習，或使用上方「快速跳轉」直達任一段課文。',
+        hair: '【髮式演變線】螺絲尖髻 → 橫愛司髻與鮑魚頭 → 花式四髻 → 剪短髮、香蕉卷 → 人去無髻。',
+        emotion: '【心結與和解線】童年依戀 → 排斥吃醋 → 背對背冷戰 → 化恨為憐 → 願替姨娘梳頭徹底釋懷。',
+        journey: '【時空遷徙線】浙江永嘉鄉下 → 杭州大宅長廊 → 上海求學宿舍 → 臺灣日式長廊 → 晚年追憶。'
+      };
+      const descEl = document.getElementById('threadDesc');
+      if (descEl) descEl.textContent = descMap[mode] || '';
+      const h = document.getElementById('threadHair');
+      const e = document.getElementById('threadEmotion');
+      const j = document.getElementById('threadJourney');
+      if (h) h.setAttribute('opacity', mode === 'hair' ? '0.92' : '0');
+      if (e) e.setAttribute('opacity', mode === 'emotion' ? '0.92' : '0');
+      if (j) j.setAttribute('opacity', mode === 'journey' ? '0.92' : '0');
+
+      document.querySelectorAll('.thread-btn').forEach(btn => {
+        const act = btn.getAttribute('data-thread') === mode;
+        btn.classList.toggle('ring-2', act);
+        btn.classList.toggle('ring-[#263B4A]', act);
+      });
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      document.body.classList.remove('theme-morning', 'theme-noon', 'theme-night');
+      document.body.classList.add(`theme-${theme}`);
+      const sun = document.getElementById('sunGroup');
+      const moon = document.getElementById('moonGroup');
+      if (sun) sun.setAttribute('opacity', theme === 'night' ? '0' : theme === 'noon' ? '1' : '0.78');
+      if (moon) moon.setAttribute('opacity', theme === 'night' ? '1' : '0');
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const act = btn.getAttribute('data-theme') === theme;
+        btn.classList.toggle('bg-[#263B4A]', act);
+        btn.classList.toggle('text-[#FCF9F2]', act);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderMapAndStats();
+      setTheme('morning');
+      setThread('none');
+      syncMusicUI();
+
+      // 1. 頂部導覽列事件
+      const brandBtn = document.getElementById('brandHomeBtn');
+      if (brandBtn) brandBtn.addEventListener('click', () => switchMainView('map'));
+
+      const viewMapBtn = document.getElementById('viewBtnMap');
+      if (viewMapBtn) viewMapBtn.addEventListener('click', () => switchMainView('map'));
+
+      const viewCatBtn = document.getElementById('viewBtnCatalog');
+      if (viewCatBtn) viewCatBtn.addEventListener('click', () => switchMainView('catalog'));
+
+      const catBackBtn = document.getElementById('catalogBackMapBtn');
+      if (catBackBtn) catBackBtn.addEventListener('click', () => switchMainView('map'));
+
+      // 2. 快速跳轉（下拉選單 change ＋ 前往按鈕 click 雙重保險）
+      const jumpSelect = document.getElementById('quickJumpSelect');
+      const jumpBtn = document.getElementById('quickJumpBtn');
+      if (jumpSelect) {
+        jumpSelect.addEventListener('change', (e) => {
+          if (e.target.value) navigateToTarget(e.target.value);
+        });
+      }
+      if (jumpBtn && jumpSelect) {
+        jumpBtn.addEventListener('click', () => navigateToTarget(jumpSelect.value));
+      }
+
+      // 3. 字體大小切換
+      const fontBtn = document.getElementById('fontSizeBtn');
+      if (fontBtn) {
+        fontBtn.addEventListener('click', () => {
+          state.fontLarge = !state.fontLarge;
+          document.body.classList.toggle('font-large', state.fontLarge);
+          fontBtn.textContent = state.fontLarge ? '字體：放大' : '字體：適中';
+        });
+      }
+
+      // 4. 脈絡連線與光影氛圍
+      document.querySelectorAll('.thread-btn').forEach(btn => {
+        btn.addEventListener('click', () => setThread(btn.getAttribute('data-thread')));
+      });
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTheme(btn.getAttribute('data-theme')));
+      });
+
+      // 5. 古風音樂控制（頂部＋右下角懸浮膠囊雙向同步）
+      const handleMusicToggle = () => {
+        if (musicEngine.isPlaying) {
+          musicEngine.stop();
+          showToast('已暫停古風雅樂');
+        } else {
+          musicEngine.start();
+          showToast(`古風雅樂演奏中（${musicEngine.mode === 'solo' ? '平湖秋月' : '空谷幽蘭'}）`);
+        }
+        syncMusicUI();
+      };
+      const handleMusicTest = () => {
+        musicEngine.testPluck();
+        showToast('清脆古箏撥弦試聽！');
+      };
+
+      const hToggle = document.getElementById('headerMusicToggle');
+      const fToggle = document.getElementById('floatMusicToggle');
+      const hTest = document.getElementById('headerMusicTest');
+      const fTest = document.getElementById('floatMusicTest');
+      const fMode = document.getElementById('floatMusicMode');
+      const volSlider = document.getElementById('musicVolumeSlider');
+      const volText = document.getElementById('musicVolumeText');
+      const collapseBtn = document.getElementById('collapseMusicBtn');
+      const expandBtn = document.getElementById('expandMusicBtn');
+      const expandedPanel = document.getElementById('musicExpandedPanel');
+
+      if (hToggle) hToggle.addEventListener('click', handleMusicToggle);
+      if (fToggle) fToggle.addEventListener('click', handleMusicToggle);
+      if (hTest) hTest.addEventListener('click', handleMusicTest);
+      if (fTest) fTest.addEventListener('click', handleMusicTest);
+      if (fMode) {
+        fMode.addEventListener('click', () => {
+          const m = musicEngine.toggleMode();
+          syncMusicUI();
+          showToast(m === 'solo' ? '已切換：平湖秋月（古箏獨奏）' : '已切換：空谷幽蘭（箏簫合鳴）');
+        });
+      }
+      if (volSlider) {
+        volSlider.addEventListener('input', (e) => {
+          const v = Number(e.target.value);
+          musicEngine.setVolume(v);
+          if (volText) volText.textContent = `${v}%`;
+        });
+      }
+      if (collapseBtn && expandBtn && expandedPanel) {
+        collapseBtn.addEventListener('click', () => {
+          expandedPanel.classList.add('is-hidden');
+          expandBtn.classList.remove('is-hidden');
+        });
+        expandBtn.addEventListener('click', () => {
+          expandedPanel.classList.remove('is-hidden');
+          expandBtn.classList.add('is-hidden');
+        });
+      }
+
+      // 6. 島嶼詳情頁頂部與底部按鈕
+      const detailBack = document.getElementById('detailBackMapBtn');
+      if (detailBack) detailBack.addEventListener('click', () => switchMainView('map'));
+
+      const markDoneBtn = document.getElementById('detailMarkDoneBtn');
+      if (markDoneBtn) {
+        markDoneBtn.addEventListener('click', () => {
+          const key = state.activeIslandKey;
+          const idx = state.exploredIslands.indexOf(key);
+          if (idx === -1) { state.exploredIslands.push(key); showToast('已蓋上硃砂探索印記！'); }
+          else { state.exploredIslands.splice(idx, 1); showToast('已收回硃砂印記'); }
+          saveState();
+          renderIslandDetail();
+          renderMapAndStats();
+        });
+      }
+
+      const prevIslBtn = document.getElementById('prevIslandBtn');
+      const nextIslBtn = document.getElementById('nextIslandBtn');
+      if (prevIslBtn) {
+        prevIslBtn.addEventListener('click', () => {
+          const idx = ISLANDS.findIndex(i => i.key === state.activeIslandKey);
+          if (idx > 0) navigateToTarget(`island:${ISLANDS[idx - 1].key}`);
+        });
+      }
+      if (nextIslBtn) {
+        nextIslBtn.addEventListener('click', () => {
+          const idx = ISLANDS.findIndex(i => i.key === state.activeIslandKey);
+          if (idx >= 0 && idx < ISLANDS.length - 1) navigateToTarget(`island:${ISLANDS[idx + 1].key}`);
+        });
+      }
+
+      // 7. 全域事件委派（處理所有動態生成的卡片、重點句、翻翻卡、測驗按鈕）
+      document.addEventListener('click', (e) => {
+        // 標記已學會字詞（獨立觸發，不干擾翻牌）
+        const vocabToggle = e.target.closest('[data-toggle-vocab]');
+        if (vocabToggle) {
+          e.stopPropagation();
+          const vid = vocabToggle.getAttribute('data-toggle-vocab');
+          const i = state.learnedVocab.indexOf(vid);
+          if (i === -1) state.learnedVocab.push(vid); else state.learnedVocab.splice(i, 1);
+          saveState();
+          renderIslandDetail();
+          renderMapAndStats();
+          return;
+        }
+
+        // 字詞分類篩選
+        const vFilter = e.target.closest('[data-vocab-filter]');
+        if (vFilter) {
+          state.vocabFilter = vFilter.getAttribute('data-vocab-filter');
+          renderIslandDetail();
+          return;
+        }
+
+        // 翻翻卡翻轉
+        const flipCard = e.target.closest('[data-flip-card]');
+        if (flipCard) {
+          flipCard.classList.toggle('flipped');
+          return;
+        }
+
+        // 統一跳轉入口（六角浮島、右側名錄、十三段目錄、起承轉合按鈕、表格段落）
+        const jumpEl = e.target.closest('[data-jump]');
+        if (jumpEl) {
+          navigateToTarget(jumpEl.getAttribute('data-jump'));
+          return;
+        }
+
+        // 難字注音開關
+        if (e.target.closest('#toggleRubyBtn')) {
+          state.showRuby = !state.showRuby;
+          document.body.classList.toggle('hide-ruby', !state.showRuby);
+          renderIslandDetail();
+          return;
+        }
+
+        // 課文重點句點擊
+        const keyEl = e.target.closest('[data-key-idx]');
+        if (keyEl) {
+          state.activeKeyIdx = Number(keyEl.getAttribute('data-key-idx'));
+          renderIslandDetail();
+          const card = document.getElementById('keySentenceCard');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
+        // 段落隨堂快問快答
+        const pqBtn = e.target.closest('[data-para-quiz]');
+        if (pqBtn) {
+          const pNum = Number(pqBtn.getAttribute('data-para-quiz'));
+          const optIdx = Number(pqBtn.getAttribute('data-opt-idx'));
+          state.paraQuizAns[pNum] = optIdx;
+          if (!state.readParas.includes(pNum)) state.readParas.push(pNum);
+          saveState();
+          renderIslandDetail();
+          return;
+        }
+
+        // 澄明島三大分頁
+        const cmTab = e.target.closest('[data-cm-tab]');
+        if (cmTab) {
+          state.chengmingTab = cmTab.getAttribute('data-cm-tab');
+          renderIslandDetail();
+          return;
+        }
+
+        // 全景解構表篩選
+        const mFilter = e.target.closest('[data-matrix-filter]');
+        if (mFilter) {
+          state.matrixFilter = mFilter.getAttribute('data-matrix-filter');
+          renderIslandDetail();
+          return;
+        }
+
+        // 三階評量關卡切換
+        const qStage = e.target.closest('[data-quiz-stage]');
+        if (qStage) {
+          state.quizStage = qStage.getAttribute('data-quiz-stage');
+          state.showWrongOnly = false;
+          renderIslandDetail();
+          return;
+        }
+
+        // 錯題回顧與重置
+        if (e.target.closest('#toggleWrongBtn')) {
+          state.showWrongOnly = !state.showWrongOnly;
+          renderIslandDetail();
+          return;
+        }
+        if (e.target.closest('#resetQuizBtn')) {
+          state.quizAns = {};
+          state.showWrongOnly = false;
+          saveState();
+          renderIslandDetail();
+          renderMapAndStats();
+          showToast('已重置三階評量，歡迎再次挑戰！');
+          return;
+        }
+
+        // 三階評量作答
+        const qOpt = e.target.closest('[data-quiz-opt]');
+        if (qOpt) {
+          const stId = qOpt.getAttribute('data-quiz-st');
+          const qIdx = Number(qOpt.getAttribute('data-quiz-idx'));
+          const oIdx = Number(qOpt.getAttribute('data-quiz-opt'));
+          state.quizAns[`${stId}-${qIdx}`] = oIdx;
+          saveState();
+          renderIslandDetail();
+          renderMapAndStats();
+          return;
+        }
+      });
+
+      // 證書學生姓名即時更新
+      document.addEventListener('input', (e) => {
+        if (e.target && e.target.id === 'certNameInput') {
+          state.studentName = e.target.value;
+          const disp = document.getElementById('certNameDisplay');
+          if (disp) disp.textContent = state.studentName || '琦君島小旅人';
+          saveState();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
